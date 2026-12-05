@@ -95,13 +95,13 @@ window.SITE_DATA = {
     { id: "tool-evaluation", kind: "Tool", tag: "Framework", title: "Competency-Based Evaluation Framework",
       desc: "Evaluation system for 180 Degrees Consulting UTS aligned to club KPIs, enabling data-driven talent decisions.",
       stack: ["KPIs", "Process design", "People analytics"],
-      thumb: "role-180dc-3.jpeg", thumbFit: "contain",
+      thumb: "role-180dc-3.jpeg",
       roles: ["role-180dc"], under: [] },
-    { id: "proj-momentus-mo", kind: "Project", tag: "2024", title: "Momentus Mo",
+    { id: "proj-momentus-mo", kind: "Project", tag: "2026", title: "Momentus Mo",
       desc: "Momentum-builder chatbot that helps someone get an idea out of their head and into something real. Mo asks about the idea, the problem and the stage, then hands back five tools or frameworks matched to that next step, plus a 48-hour commitment the founder sets for themselves. Built in Botpress.",
       stack: ["Botpress", "Conversational design", "AI chatbot", "Startup frameworks"],
       url: "https://cdn.botpress.cloud/webchat/v3.6/shareable.html?configUrl=https://files.bpcontent.cloud/2026/03/30/13/20260330132648-DYBJ81HU.json", cta: "Chat with Mo ↗",
-      thumb: "proj-momentus-mo-1.png", thumbFit: "contain",
+      thumb: "momentus-mo.png",
       roles: [], under: ["Self-initiated"] },
     { id: "proj-debate", kind: "Project", tag: "2023 – 2024", title: "Debatify",
       desc: "Debate-practice platform I led end to end at Foruppo in 2-week Agile sprints, delivered across three builds: an AI chatbot (Botpress), a topic resource library (WordPress) and a speaker transcript archive (Framer).",
@@ -126,7 +126,6 @@ window.SITE_DATA = {
     { id: "proj-plant-pals", kind: "Project", tag: "2023 – 2025", title: "Plant Pals — PM Capstone",
       desc: "End-to-end project documentation: Project Charter, OKRs, SMART goals and Work Breakdown Structure for Google's accredited PM programme.",
       stack: ["Charter", "OKRs", "WBS"],
-      thumb: "https://www.google.com/s2/favicons?domain=google.com&sz=128", thumbFit: "contain",
       roles: [], under: ["Google PM Certificate"] }
 
     /* TEDx websites (hidden for now): delete the comment markers to show them.
