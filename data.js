@@ -97,7 +97,7 @@ window.SITE_DATA = {
       stack: ["KPIs", "Process design", "People analytics"],
       thumb: "role-180dc-3.jpeg", thumbFit: "contain",
       roles: ["role-180dc"], under: [] },
-    { id: "proj-momentus-mo", kind: "Project", tag: "2026", title: "Momentus Mo",
+    { id: "proj-momentus-mo", kind: "Project", tag: "2024", title: "Momentus Mo",
       desc: "Momentum-builder chatbot that helps someone get an idea out of their head and into something real. Mo asks about the idea, the problem and the stage, then hands back five tools or frameworks matched to that next step, plus a 48-hour commitment the founder sets for themselves. Built in Botpress.",
       stack: ["Botpress", "Conversational design", "AI chatbot", "Startup frameworks"],
       url: "https://cdn.botpress.cloud/webchat/v3.6/shareable.html?configUrl=https://files.bpcontent.cloud/2026/03/30/13/20260330132648-DYBJ81HU.json", cta: "Chat with Mo ↗",
