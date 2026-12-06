@@ -101,7 +101,7 @@ window.SITE_DATA = {
       desc: "Momentum-builder chatbot that helps someone get an idea out of their head and into something real. Mo asks about the idea, the problem and the stage, then hands back five tools or frameworks matched to that next step, plus a 48-hour commitment the founder sets for themselves. Built in Botpress.",
       stack: ["Botpress", "Conversational design", "AI chatbot", "Startup frameworks"],
       url: "https://cdn.botpress.cloud/webchat/v3.6/shareable.html?configUrl=https://files.bpcontent.cloud/2026/03/30/13/20260330132648-DYBJ81HU.json", cta: "Chat with Mo ↗",
-      thumb: "momentus-mo.png",
+      thumb: "momentus-mo.jpg",
       roles: [], under: ["Self-initiated"] },
     { id: "proj-debate", kind: "Project", tag: "2023 – 2024", title: "Debatify",
       desc: "Debate-practice platform I led end to end at Foruppo in 2-week Agile sprints, delivered across three builds: an AI chatbot (Botpress), a topic resource library (WordPress) and a speaker transcript archive (Framer).",
