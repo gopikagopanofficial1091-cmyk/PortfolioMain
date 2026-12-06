@@ -125,7 +125,7 @@ window.SITE_DATA = {
       roles: ["role-foruppo"], under: [] },
     { id: "proj-plant-pals", kind: "Project", tag: "2023 – 2025", title: "Plant Pals — PM Capstone",
       desc: "End-to-end project documentation: Project Charter, OKRs, SMART goals and Work Breakdown Structure for Google's accredited PM programme.",
-      stack: ["Charter", "OKRs", "WBS"],
+      stack: ["Charter", "OKRs", "WBS"], thumb: "pm-icon.jpeg",
       roles: [], under: ["Google PM Certificate"] }
 
     /* TEDx websites (hidden for now): delete the comment markers to show them.
