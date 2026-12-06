@@ -121,7 +121,7 @@ window.SITE_DATA = {
     { id: "proj-voicebox", kind: "Project", tag: "Foruppo MVP", title: "VoiceBox",
       desc: "Product MVP website built at Foruppo in 2-week Agile sprints.",
       stack: ["Framer", "Agile sprints"],
-      url: "https://voicebox.framer.website",
+      url: "https://voicebox.framer.website", thumb: "voicebox-icon.jpg",
       roles: ["role-foruppo"], under: [] },
     { id: "proj-plant-pals", kind: "Project", tag: "2023 – 2025", title: "Plant Pals — PM Capstone",
       desc: "End-to-end project documentation: Project Charter, OKRs, SMART goals and Work Breakdown Structure for Google's accredited PM programme.",
