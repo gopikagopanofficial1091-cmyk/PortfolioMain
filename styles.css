@@ -72,7 +72,7 @@ mark{background:linear-gradient(transparent 58%,var(--yellow) 58% 92%,transparen
 h1{font-family:var(--serif);font-weight:900;font-size:clamp(3.4rem,10vw,8.6rem);line-height:.92;letter-spacing:-.025em;margin:14px 0 18px}
 .lead{font-size:clamp(1rem,1.5vw,1.2rem);max-width:52ch;margin:0 auto 22px}
 .hero .btns{max-width:600px;margin-inline:auto}
-.hero .btns .pill{flex:1 1 calc((100% - 30px)/4);padding:10px 8px;display:inline-flex;align-items:center;justify-content:center;text-align:center;font-size:.82rem}
+.hero .btns .pill{flex:1 1 calc((100% - 42px)/4);padding:10px 8px;display:inline-flex;align-items:center;justify-content:center;text-align:center;font-size:.82rem}
 .ribbon{margin:26px auto 0;max-width:600px;overflow:hidden;border-top:1px solid var(--line);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .stats{display:flex;width:calc(100% * 10 / 3);list-style:none;text-align:center;animation:roll 28s linear infinite}
 .ribbon:hover .stats{animation-play-state:paused}
@@ -92,6 +92,24 @@ h1{font-family:var(--serif);font-weight:900;font-size:clamp(3.4rem,10vw,8.6rem);
 .caption{position:absolute;left:-8%;right:-8%;top:calc(100% + 54px);text-align:center;font-size:1.05rem;font-weight:500;line-height:1.35;color:var(--ink);z-index:2}
 .caption em{color:var(--orange);font-family:var(--serif);font-size:1.15rem;font-weight:600}
 
+/* résumé button in the nav bar */
+.resume-btn{flex-shrink:0;display:inline-flex;align-items:center;gap:7px;margin-left:auto;padding:7px 16px;border-radius:99px;background:var(--orange);color:#fff;border:1.5px solid var(--ink);
+  font-size:.78rem;font-weight:600;letter-spacing:.04em;text-decoration:none;box-shadow:3px 3px 0 var(--yellow);transition:transform .3s var(--ease),box-shadow .3s}
+.resume-btn:hover,.resume-btn:focus-visible{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--yellow);outline:none}
+#nav{min-width:0}
+.mast .count{margin-left:0}
+
+/* home CTA buttons */
+.hero .btns{gap:14px}
+.hero .btns .pill{--c:var(--yellow);position:relative;background:#fff;font-weight:600;letter-spacing:.01em;border-width:2px;box-shadow:4px 4px 0 var(--c);transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .3s}
+.hero .btns .pill:nth-child(2){--c:#b79be0}
+.hero .btns .pill:nth-child(3){--c:#f6a56b}
+.hero .btns .pill:nth-child(4){--c:#e5604d}
+.hero .btns .pill::after{content:"→";display:inline-block;max-width:0;opacity:0;overflow:hidden;margin-left:0;transition:max-width .3s var(--ease),opacity .3s,margin .3s}
+.hero .btns .pill:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--c);background:var(--c)}
+.hero .btns .pill:hover::after{max-width:1.2em;opacity:1;margin-left:6px}
+.hero .btns .pill:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--c)}
+
 /* contact icons above the portrait */
 .social{position:relative;z-index:5;display:flex;justify-content:center;gap:14px;margin-bottom:18px}
 .ico{position:relative;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--ink);background:#fff;color:var(--purple);display:grid;place-items:center;text-decoration:none;transition:.3s var(--ease)}
@@ -99,12 +117,6 @@ h1{font-family:var(--serif);font-weight:900;font-size:clamp(3.4rem,10vw,8.6rem);
 .ico::after{content:attr(data-tip);position:absolute;top:calc(100% + 10px);left:50%;transform:translate(-50%,-4px);white-space:nowrap;background:var(--ink);color:#fff;font-size:.74rem;font-weight:500;padding:5px 11px;border-radius:99px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,transform .3s var(--ease),visibility 0s .25s}
 .ico:hover::after,.ico:focus-visible::after{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s}
 
-/* floating résumé button (landing page) */
-.resume-fab{position:fixed;right:clamp(16px,3vw,40px);bottom:20px;z-index:19;display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:99px;
-  background:var(--orange);color:#fff;border:1.5px solid var(--ink);font-size:.9rem;font-weight:600;text-decoration:none;box-shadow:4px 4px 0 var(--yellow);
-  opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .4s,transform .5s var(--ease),box-shadow .3s,visibility 0s .4s}
-.resume-fab.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
-.resume-fab.on:hover{transform:translateY(-3px);box-shadow:6px 6px 0 var(--yellow)}
 .now{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;padding:10px;background:var(--butter)}
 .now small{font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);font-weight:600}
 .now b{font-family:var(--serif);font-size:1.05rem;line-height:1.1;color:var(--purple)}
@@ -241,10 +253,8 @@ h1{font-family:var(--serif);font-weight:900;font-size:clamp(3.4rem,10vw,8.6rem);
   .panel{padding-top:112px}
   
 }
-@media(max-width:520px){ /* phones: compact résumé button + 2x2 nav buttons */
-  .resume-fab{width:50px;height:50px;padding:0;justify-content:center;right:12px;bottom:14px}
-  .resume-fab span{display:none}
-  .hero .btns .pill{flex-basis:calc((100% - 10px)/2)}
+@media(max-width:520px){ /* phones: 2x2 nav buttons */
+  .hero .btns .pill{flex-basis:calc((100% - 14px)/2)}
 }
 @media(max-width:700px){ /* phones: one block per line, otherwise text is unreadable */
   .g3>*{flex-basis:100%}
