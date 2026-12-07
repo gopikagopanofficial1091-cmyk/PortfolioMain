@@ -127,9 +127,10 @@
     `<div class="blk edu fly" style="--i:${i + 1}">${e.img ? `<div class="edu-img"><img src="images/${e.img}" alt="${e.s}" loading="lazy" onerror="this.parentNode.remove()"></div>` : ''}<span class="dt">${e.d}</span><h3>${e.t}</h3><div class="s">${e.s}</div><p>${e.n}</p></div>`).join('');
   $('#certs').innerHTML = D.certs.map((c, i) =>
     `<div class="tile cert" style="--i:${i}"><b>${c[0]}</b><small>${c[1]}${c[2] ? ' · ' + c[2] : ''}</small></div>`).join('');
-  $('#c-mail').href = 'mailto:' + D.email;
-  $('#c-in').href = D.linkedin;
-  if (D.resume) { $('#c-cv').href = '#'; $('#c-cv').removeAttribute('target'); $('#c-cv').dataset.protect = 'resume'; } else $('#c-cv').style.display = 'none';
+  $('#s-mail').href = 'mailto:' + D.email;
+  $('#s-in').href = D.linkedin;
+  const fab = $('#resume-fab');
+  if (!D.resume) fab.remove();
   if (D.hero && D.hero.now) $('#now').innerHTML = `<small>${D.hero.now[0]}</small><b>${D.hero.now[1]}</b><span>${D.hero.now[2]}</span>`;
 
   /* cover photos: images/profile-1.ext and images/hero-accent-1.ext */
@@ -467,6 +468,7 @@
     $('#cur').textContent = String(n + 1).padStart(2, '0');
     panels[n].scrollTop = 0;
     place(n);
+    if (fab.isConnected) fab.classList.toggle('on', n === 0); // résumé button floats on the landing page only
     if (booted) hideHint();
     setTimeout(updateCue, 60);
     history.replaceState(null, '', '#' + panels[n].id);
