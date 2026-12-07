@@ -177,6 +177,11 @@ h1{font-family:var(--serif);font-weight:900;font-size:clamp(3.4rem,10vw,8.6rem);
 .tile b{font-family:var(--serif);font-size:1.05rem;display:block}
 .tile small{color:var(--muted);font-size:.82rem;display:block;line-height:1.45}
 .tile .chips{margin-top:6px}
+.tile.cert[data-cert]{cursor:zoom-in}
+.cthumb{height:68px;margin-bottom:4px;border:1.5px solid var(--ink);background:#fff;box-shadow:3px 3px 0 var(--lilac);transition:transform .3s var(--ease)}
+.cthumb img{display:block;height:100%;width:auto}
+.tile.cert[data-cert]:hover .cthumb{transform:scale(1.06) rotate(-1deg)}
+.cdate{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);font-weight:600}
 .blk{padding:15px 14px;background:#fff;border:1.5px solid var(--ink);box-shadow:5px 5px 0 var(--lilac);display:flex;flex-direction:column;align-items:center;gap:4px}
 .blk h3{font-family:var(--serif);font-size:1.15rem;line-height:1.2}
 .blk .dt{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--orange)}
