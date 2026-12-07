@@ -126,7 +126,10 @@
   $('#edu').innerHTML = D.education.map((e, i) =>
     `<div class="blk edu fly" style="--i:${i + 1}">${e.img ? `<div class="edu-img"><img src="images/${e.img}" alt="${e.s}" loading="lazy" onerror="this.parentNode.remove()"></div>` : ''}<span class="dt">${e.d}</span><h3>${e.t}</h3><div class="s">${e.s}</div><p>${e.n}</p></div>`).join('');
   $('#certs').innerHTML = D.certs.map((c, i) =>
-    `<div class="tile cert" style="--i:${i}"><b>${c[0]}</b><small>${c[1]}${c[2] ? ' · ' + c[2] : ''}</small></div>`).join('');
+    `<div class="tile cert" ${c.img ? `data-cert="${c.img}" title="Click to enlarge"` : ''} style="--i:${i}">` +
+    (c.img ? `<div class="cthumb"><img src="images/${c.img}" alt="Certificate: ${c.t}" loading="lazy" onerror="this.closest('.tile').removeAttribute('data-cert');this.parentNode.remove()"></div>` : '') +
+    `<b>${c.t}</b><small>${[c.by, c.score].filter(Boolean).join(' · ')}</small>` +
+    (c.date ? `<span class="cdate">${c.date}</span>` : '') + `</div>`).join('');
   $('#s-mail').href = 'mailto:' + D.email;
   $('#s-in').href = D.linkedin;
   if (!D.resume) $('#resume-btn').remove();
@@ -187,7 +190,7 @@
   const W_SEQ = [1, .74, .92, .68, .86, .7];
   let P = { sec: 'roles', i: 0, list: roles };
   const gateOn = () => { const g = document.getElementById('gate'); return !!g && g.classList.contains('on'); };
-  const popOpen = () => veil.classList.contains('on') || gateOn();
+  const popOpen = () => veil.classList.contains('on') || lb.classList.contains('on') || gateOn();
 
   const textHTML = (it) =>
     `<span class="date">${it.meta}</span><h2>${it.title}</h2>` +
@@ -258,6 +261,11 @@
   function closePop() { veil.classList.remove('on'); }
   veil.onclick = (e) => { if (e.target === veil) closePop(); };
   lb.onclick = () => lb.classList.remove('on');
+  document.addEventListener('click', (e) => { // certificate thumbnails open bigger
+    const t = e.target.closest('[data-cert]');
+    if (!t) return;
+    lb.innerHTML = `<img src="images/${t.dataset.cert}" alt="">`; lb.classList.add('on');
+  });
   addEventListener('resize', () => veil.classList.contains('on') && build());
   let tx0 = null;
   modal.addEventListener('touchstart', (e) => { tx0 = e.touches[0].clientX; }, { passive: true });
