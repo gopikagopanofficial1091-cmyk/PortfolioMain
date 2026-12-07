@@ -144,10 +144,12 @@ window.SITE_DATA = {
   capabilities: [
     { t: "Structured problem-solving", d: "Ambiguous briefs turned into scoped, testable deliverables.", roles: ["role-export-connect", "role-180dc", "role-foruppo"], work: ["proj-momentus-mo"] },
     { t: "Data-driven decisions", d: "Evidence-led recommendations built on analytics tooling.", roles: ["role-export-connect", "role-180dc"], work: ["tool-export-dashboard", "tool-evaluation"] },
-    { t: "Process design", d: "Workflows and onboarding that scale and survive hand-overs.", roles: ["role-180dc", "role-wizoona"], work: ["tool-evaluation"] },
-    { t: "Stakeholder engagement", d: "Senior leadership, universities and cross-functional teams.", roles: ["role-export-connect", "role-180dc", "role-wizoona"], work: [] },
-    { t: "Agile delivery", d: "Sprints, charters, OKRs and WBS; Google PM certified.", roles: ["role-foruppo"], work: ["proj-plant-pals", "proj-career-crafter", "proj-momentus-mo"] },
-    { t: "Change & risk", d: "Leadership transitions, team scaling and run-sheet discipline.", roles: ["role-wizoona", "role-tedx"], work: [] }
+    { t: "Process design", d: "Workflows and onboarding that scale and survive hand-overs.", roles: ["role-180dc", "role-wizoona", "role-foruppo"], work: ["tool-evaluation"] },
+    { t: "Stakeholder engagement", d: "Senior leadership, universities and cross-functional teams.", roles: ["role-export-connect", "role-180dc", "role-wizoona", "role-foruppo", "role-tedx"], work: ["tool-export-dashboard", "proj-debate"] },
+    { t: "Agile delivery", d: "Sprints, charters, OKRs and WBS; Google PM certified.", roles: ["role-foruppo"], work: ["proj-debate", "proj-career-crafter", "proj-quibate", "proj-voicebox", "proj-plant-pals"], under: ["Google PM Certificate"] },
+    { t: "Change & risk", d: "Leadership transitions, team scaling and run-sheet discipline.", roles: ["role-wizoona", "role-tedx"], work: [] },
+    { t: "Leadership & team building", d: "Founding, leading and growing teams, from 20 members to 70+.", roles: ["role-180dc", "role-wizoona", "role-foruppo", "role-tedx"], work: ["tool-evaluation"] },
+    { t: "Communication & documentation", d: "Briefings, run sheets, slides and notes others can act on.", roles: ["role-export-connect", "role-tedx", "role-notetaking", "role-mad", "role-revertech"], work: [] }
   ],
   toolkit: [
     { t: "Python", under: ["MBAn, UTS"] },
@@ -158,7 +160,10 @@ window.SITE_DATA = {
     { t: "Excel (Advanced / Pivot Tables)", roles: ["role-export-connect"], under: ["MBAn, UTS"] },
     { t: "Google Suite", roles: ["role-foruppo"], under: ["Google PM Certificate"] },
     { t: "Microsoft Office Suite", roles: ["role-180dc"] },
-    { t: "AI tools & agents", work: ["tool-linkedin", "proj-momentus-mo", "proj-debate"] }
+    { t: "AI tools & agents", roles: ["role-export-connect", "role-foruppo"], work: ["tool-linkedin", "proj-momentus-mo", "proj-debate"], under: ["Self-initiated"] },
+    { t: "Botpress", roles: ["role-foruppo"], work: ["proj-momentus-mo", "proj-debate"], under: ["Self-initiated"] },
+    { t: "Web builders (Framer, Webflow, WordPress)", roles: ["role-foruppo"], work: ["proj-debate", "proj-career-crafter", "proj-quibate", "proj-voicebox"] },
+    { t: "Canva", roles: ["role-export-connect"], work: ["tool-linkedin"] }
   ],
 
   education: [
