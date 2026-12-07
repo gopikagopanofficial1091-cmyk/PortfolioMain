@@ -93,11 +93,12 @@ h1{font-family:var(--serif);font-weight:900;font-size:clamp(3.4rem,10vw,8.6rem);
 .caption em{color:var(--orange);font-family:var(--serif);font-size:1.15rem;font-weight:600}
 
 /* résumé button in the nav bar */
-.resume-btn{flex-shrink:0;display:inline-flex;align-items:center;gap:7px;margin-left:auto;padding:7px 16px;border-radius:99px;background:var(--orange);color:#fff;border:1.5px solid var(--ink);
+.resume-btn{flex-shrink:0;display:inline-flex;align-items:center;gap:7px;padding:7px 16px;border-radius:99px;background:var(--orange);color:#fff;border:1.5px solid var(--ink);
   font-size:.78rem;font-weight:600;letter-spacing:.04em;text-decoration:none;box-shadow:3px 3px 0 var(--yellow);transition:transform .3s var(--ease),box-shadow .3s}
 .resume-btn:hover,.resume-btn:focus-visible{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--yellow);outline:none}
 #nav{min-width:0}
-.mast .count{margin-left:0}
+.brand{flex:1 1 0}
+.mast-r{flex:1 1 0;display:flex;align-items:center;justify-content:flex-end;gap:16px}
 
 /* home CTA buttons */
 .hero .btns{gap:14px}
