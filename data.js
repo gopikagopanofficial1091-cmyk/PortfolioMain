@@ -82,8 +82,8 @@ window.SITE_DATA = {
      thumbFit  "contain" for logos and icons (centred, not cropped)
      shot      "mshots" to prefer the WordPress screenshot service for this url */
   work: [
-    { id: "tool-linkedin", kind: "Tool", tag: "Web App", title: "Export Connect Post Studio",
-      desc: "LinkedIn post and carousel studio for Export Connect, with live research, a voice picker and carousel slide-count control, plus a Canva carousel template. Shared with the company's permission: request a code from me to download the HTML, then paste it into your own Claude chat and ask it to run it as an artifact.",
+    { id: "tool-linkedin", kind: "Tool", tag: "Web App", title: "Social Media Post Studio",
+      desc: "LinkedIn post and carousel studio, with live research, a voice picker and carousel slide-count control, plus a Canva carousel template. Shared with the company's permission: request a code from me to download the HTML, then paste it into your own Claude chat and ask it to run it as an artifact.",
       stack: ["Web app", "Live research", "Canva"],
       protect: "studio", thumb: "site-linkedin-generator-1.jpg",
       roles: ["role-export-connect"], under: [] },
