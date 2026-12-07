@@ -71,8 +71,8 @@ mark{background:linear-gradient(transparent 58%,var(--yellow) 58% 92%,transparen
 .kicker{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--orange);font-weight:600;border-top:2px solid var(--ink);padding-top:10px;display:inline-block}
 h1{font-family:var(--serif);font-weight:900;font-size:clamp(3.4rem,10vw,8.6rem);line-height:.92;letter-spacing:-.025em;margin:14px 0 18px}
 .lead{font-size:clamp(1rem,1.5vw,1.2rem);max-width:52ch;margin:0 auto 22px}
-.hero .btns{max-width:470px;margin-inline:auto}
-.hero .btns .pill{flex:0 0 calc((100% - 20px)/3);padding:10px 6px;text-align:center;font-size:.82rem}
+.hero .btns{max-width:600px;margin-inline:auto}
+.hero .btns .pill{flex:1 1 calc((100% - 30px)/4);padding:10px 8px;display:inline-flex;align-items:center;justify-content:center;text-align:center;font-size:.82rem}
 .ribbon{margin:26px auto 0;max-width:600px;overflow:hidden;border-top:1px solid var(--line);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .stats{display:flex;width:calc(100% * 10 / 3);list-style:none;text-align:center;animation:roll 28s linear infinite}
 .ribbon:hover .stats{animation-play-state:paused}
@@ -89,8 +89,22 @@ h1{font-family:var(--serif);font-weight:900;font-size:clamp(3.4rem,10vw,8.6rem);
 .cover-frame::after{content:"";position:absolute;width:90px;height:26px;background:rgba(238,124,52,.75);top:-12px;left:50%;transform:translateX(-50%) rotate(-3deg);z-index:2}
 .frame.tall{aspect-ratio:4/5;width:100%;z-index:1;box-shadow:0 0 0 6px #fff}
 .frame.polaroid{position:absolute;width:38%;aspect-ratio:1;left:-14%;bottom:-8%;transform:rotate(-6deg);z-index:3;border:5px solid #fff;outline:1.5px solid var(--ink)}
-.caption{position:absolute;left:0;right:0;bottom:-48px;text-align:center;font-size:.74rem;color:var(--muted);z-index:2}
-.caption em{color:var(--orange);font-family:var(--serif)}
+.caption{position:absolute;left:-8%;right:-8%;top:calc(100% + 54px);text-align:center;font-size:1.05rem;font-weight:500;line-height:1.35;color:var(--ink);z-index:2}
+.caption em{color:var(--orange);font-family:var(--serif);font-size:1.15rem;font-weight:600}
+
+/* contact icons above the portrait */
+.social{position:relative;z-index:5;display:flex;justify-content:center;gap:14px;margin-bottom:18px}
+.ico{position:relative;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--ink);background:#fff;color:var(--purple);display:grid;place-items:center;text-decoration:none;transition:.3s var(--ease)}
+.ico:hover,.ico:focus-visible{transform:translateY(-3px);background:var(--butter);box-shadow:0 5px 0 var(--yellow);outline:none}
+.ico::after{content:attr(data-tip);position:absolute;top:calc(100% + 10px);left:50%;transform:translate(-50%,-4px);white-space:nowrap;background:var(--ink);color:#fff;font-size:.74rem;font-weight:500;padding:5px 11px;border-radius:99px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,transform .3s var(--ease),visibility 0s .25s}
+.ico:hover::after,.ico:focus-visible::after{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s}
+
+/* floating résumé button (landing page) */
+.resume-fab{position:fixed;right:clamp(16px,3vw,40px);bottom:20px;z-index:19;display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:99px;
+  background:var(--orange);color:#fff;border:1.5px solid var(--ink);font-size:.9rem;font-weight:600;text-decoration:none;box-shadow:4px 4px 0 var(--yellow);
+  opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .4s,transform .5s var(--ease),box-shadow .3s,visibility 0s .4s}
+.resume-fab.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.resume-fab.on:hover{transform:translateY(-3px);box-shadow:6px 6px 0 var(--yellow)}
 .now{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;padding:10px;background:var(--butter)}
 .now small{font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);font-weight:600}
 .now b{font-family:var(--serif);font-size:1.05rem;line-height:1.1;color:var(--purple)}
@@ -162,13 +176,6 @@ h1{font-family:var(--serif);font-weight:900;font-size:clamp(3.4rem,10vw,8.6rem);
 .text .sites a{color:var(--purple);font-weight:500}
 .text .sites small{color:var(--muted);font-size:.74rem}
 
-/* contact */
-.contact{max-width:900px;margin:0 auto;text-align:center}
-.contact h2{font-size:clamp(2.6rem,7vw,6rem);margin:8px 0 16px}
-.contact .lead{margin-inline:auto}
-.contact .btns{justify-content:center}
-.fine{margin-top:34px;font-size:.74rem;color:var(--muted)}
-
 /* pager */
 .pager{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.9);padding:6px 12px;border:1px solid var(--ink);border-radius:99px}
 .pager button{width:30px;height:30px;border-radius:50%;transition:.25s}
@@ -227,12 +234,17 @@ h1{font-family:var(--serif);font-weight:900;font-size:clamp(3.4rem,10vw,8.6rem);
 
 @media(max-width:860px){
   .hero{grid-template-columns:1fr;gap:46px}
-  .hero-art{width:min(70%,300px);margin-bottom:56px}
+  .hero-art{width:min(70%,300px);margin-bottom:140px}
   .panel::before,.panel::after{display:none}
   .mast{flex-wrap:wrap;padding:10px 16px}.mast::after{display:none}
   #nav{order:3;width:100%}.count{display:none}
   .panel{padding-top:112px}
   
+}
+@media(max-width:520px){ /* phones: compact résumé button + 2x2 nav buttons */
+  .resume-fab{width:50px;height:50px;padding:0;justify-content:center;right:12px;bottom:14px}
+  .resume-fab span{display:none}
+  .hero .btns .pill{flex-basis:calc((100% - 10px)/2)}
 }
 @media(max-width:700px){ /* phones: one block per line, otherwise text is unreadable */
   .g3>*{flex-basis:100%}
