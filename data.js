@@ -179,14 +179,17 @@ window.SITE_DATA = {
      (PDF? Save or export it as a .png or .jpg first.) */
   certs: [
     { t: "Agile Project Management", by: "Google", score: "95.50%", date: "Apr 2025", img: "cert-agile-project-management.jpeg" },
-    { t: "Project Planning: Putting It All Together", by: "Google", score: "99.00%", date: "", img: "" },
-    { t: "Project Execution: Running the Project", by: "Google", score: "96.48%", date: "", img: "" },
-    { t: "Project Initiation: Starting a Successful Project", by: "Google", score: "99.45%", date: "", img: "" },
-    { t: "Foundations of Project Management", by: "Google", score: "91.53%", date: "", img: "" },
-    { t: "NPTEL: Project Management", by: "NPTEL", score: "60%", date: "", img: "" },
+    { t: "Project Planning: Putting It All Together", by: "Google", score: "99.00%", date: "Jan 2024", img: "cert-google-project-planning.jpeg"},
+    { t: "Project Execution: Running the Project", by: "Google", score: "96.48%", date: "Dec 2024", img: "cert-google-project-execution.jpeg" },
+    { t: "Project Initiation: Starting a Successful Project", by: "Google", score: "99.45%", date: "Nov 2023", img: "cert-google-project-initiation.jpeg" },
+    { t: "Foundations of Project Management", by: "Google", score: "91.53%", date: "Oct 2023", img: "cert-google-pm-foundations.jpeg" },
+    { t: "NPTEL: Project Management", by: "NPTEL", score: "60%", date: "May 2024", img: "cert-nptel-pm.png" },
     { t: "WIL to Work Program 2025", by: "UTS Careers", score: "", date: "Mar 2025", img: "cert-wil-to-work.png" },
-    { t: "UTS SOUL: Volunteering", by: "UTS", score: "", date: "", img: "" },
+    { t: "UTS SOUL Badge: Volunteering", by: "UTS", score: "", date: "", img: "" },
+    { t: "UTS SOUL Award: Volunteering", by: "UTS", score: "", date: "", img: "" },
     { t: "UTS BUILD: Volunteering", by: "UTS", score: "", date: "", img: "" },
+    { t: "Academic Support Volunteer", by: "Make a Difference (MAD)", score: "", date: "July 2022", img: "cert-mad.png" },
+    { t: "TED Organizer for TEDxGECRIT 2023", by: "TED", score: "", date: "Sept 2023", img: "cert-ted.jpeg" },
     { t: "batyr 2025 Student Ambassador", by: "batyr · UTS", score: "", date: "Nov 2025", img: "cert-batyr-student-ambassador.png" }
   ]
 };
