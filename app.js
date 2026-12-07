@@ -126,10 +126,10 @@
   $('#edu').innerHTML = D.education.map((e, i) =>
     `<div class="blk edu fly" style="--i:${i + 1}">${e.img ? `<div class="edu-img"><img src="images/${e.img}" alt="${e.s}" loading="lazy" onerror="this.parentNode.remove()"></div>` : ''}<span class="dt">${e.d}</span><h3>${e.t}</h3><div class="s">${e.s}</div><p>${e.n}</p></div>`).join('');
   $('#certs').innerHTML = D.certs.map((c, i) =>
-    `<div class="tile cert" ${c.img ? `data-cert="${c.img}" title="Click to enlarge"` : ''} style="--i:${i}">` +
-    (c.img ? `<div class="cthumb"><img src="images/${c.img}" alt="Certificate: ${c.t}" loading="lazy" onerror="this.closest('.tile').removeAttribute('data-cert');this.parentNode.remove()"></div>` : '') +
-    `<b>${c.t}</b><small>${[c.by, c.score].filter(Boolean).join(' · ')}</small>` +
-    (c.date ? `<span class="cdate">${c.date}</span>` : '') + `</div>`).join('');
+    `<div class="tile cert${c.img ? ' has-img' : ''}" ${c.img ? `data-cert="${c.img}" title="Click to enlarge"` : ''} style="--i:${i}">` +
+    (c.img ? `<div class="cthumb"><img src="images/${c.img}" alt="Certificate: ${c.t}" loading="lazy" onerror="this.closest('.tile').classList.remove('has-img');this.closest('.tile').removeAttribute('data-cert');this.parentNode.remove()"></div>` : '') +
+    `<div class="ctext"><b>${c.t}</b><small>${[c.by, c.score].filter(Boolean).join(' · ')}</small>` +
+    (c.date ? `<span class="cdate">${c.date}</span>` : '') + `</div></div>`).join('');
   $('#s-mail').href = 'mailto:' + D.email;
   $('#s-in').href = D.linkedin;
   if (!D.resume) $('#resume-btn').remove();
