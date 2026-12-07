@@ -95,7 +95,7 @@ window.SITE_DATA = {
     { id: "tool-evaluation", kind: "Tool", tag: "Framework", title: "Competency-Based Evaluation Framework",
       desc: "Evaluation system for 180 Degrees Consulting UTS aligned to club KPIs, enabling data-driven talent decisions.",
       stack: ["KPIs", "Process design", "People analytics"],
-      thumb: "role-180dc-3.jpeg",
+      thumb: "comp-frame-180.png",
       roles: ["role-180dc"], under: [] },
     { id: "proj-momentus-mo", kind: "Project", tag: "Chatbot", title: "Momentus Mo",
       desc: "Momentum-builder chatbot that helps someone get an idea out of their head and into something real. Mo asks about the idea, the problem and the stage, then hands back five tools or frameworks matched to that next step, plus a 48-hour commitment the founder sets for themselves. Built in Botpress.",
