@@ -171,15 +171,22 @@ window.SITE_DATA = {
     { t: "Master of Business Analytics", s: "University of Technology Sydney", img: "edu-uts.webp", d: "Feb 2025 – Dec 2026 (expected)", n: "GPA 6.0 / 7.0 (current) · Business Analytics, Data-Driven Decision Making, Strategic Management" },
     { t: "BTech, Computer Science Engineering", s: "Rajiv Gandhi Institute of Technology, India", img: "edu-rit.jpeg", d: "Oct 2020 – Jun 2024", n: "GPA 7.86 / 10 · First Class · Data Structures, Systems Thinking, Information Management" }
   ],
+  /* CERTIFICATES
+     t = name, by = issuer, score = optional, date = shown on the tile (e.g. "Apr 2025"),
+     img = optional file name in /images (e.g. "cert-agile-project-management.jpeg").
+     With an img, the tile shows a small thumbnail that opens bigger on click.
+     To add one: drop the image in /images, then fill in img and date on the line below.
+     (PDF? Save or export it as a .png or .jpg first.) */
   certs: [
-    ["Agile Project Management", "Google", "95.50%"],
-    ["Project Planning: Putting It All Together", "Google", "99.00%"],
-    ["Project Execution: Running the Project", "Google", "96.48%"],
-    ["Project Initiation: Starting a Successful Project", "Google", "99.45%"],
-    ["Foundations of Project Management", "Google", "91.53%"],
-    ["NPTEL: Project Management", "NPTEL", "60%"],
-    ["WIL to Work Program 2025", "UTS Careers", ""],
-    ["UTS SOUL: Volunteering", "UTS", ""],
-    ["UTS BUILD: Volunteering", "UTS", ""]
+    { t: "Agile Project Management", by: "Google", score: "95.50%", date: "Apr 2025", img: "cert-agile-project-management.jpeg" },
+    { t: "Project Planning: Putting It All Together", by: "Google", score: "99.00%", date: "", img: "" },
+    { t: "Project Execution: Running the Project", by: "Google", score: "96.48%", date: "", img: "" },
+    { t: "Project Initiation: Starting a Successful Project", by: "Google", score: "99.45%", date: "", img: "" },
+    { t: "Foundations of Project Management", by: "Google", score: "91.53%", date: "", img: "" },
+    { t: "NPTEL: Project Management", by: "NPTEL", score: "60%", date: "", img: "" },
+    { t: "WIL to Work Program 2025", by: "UTS Careers", score: "", date: "Mar 2025", img: "cert-wil-to-work.png" },
+    { t: "UTS SOUL: Volunteering", by: "UTS", score: "", date: "", img: "" },
+    { t: "UTS BUILD: Volunteering", by: "UTS", score: "", date: "", img: "" },
+    { t: "batyr 2025 Student Ambassador", by: "batyr · UTS", score: "", date: "Nov 2025", img: "cert-batyr-student-ambassador.png" }
   ]
 };
