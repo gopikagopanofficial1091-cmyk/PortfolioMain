@@ -149,16 +149,16 @@
   function layoutFloaters() {
     const vw = innerWidth, vh = innerHeight;
     const pad = Math.min(72, Math.max(20, vw * .05)), cw = Math.min(1040, vw - 2 * pad), g = (vw - cw) / 2;
-    FL.forEach(({ box, els }) => {
-      const roomy = g >= 78, size = roomy ? Math.min(128, g - 22) : Math.min(72, vw * .14);
+    FL.forEach(({ els }) => {
+      if (g < 78) { els.forEach((d) => (d.style.display = 'none')); return; } // no empty margins on small screens, so no floating photos there
+      const size = Math.min(128, g - 22);
       const rows = Math.max(1, Math.min(4, Math.ceil(els.length / 2)));
       const y0 = 118, y1 = vh - 104 - size, step = rows > 1 ? (y1 - y0) / (rows - 1) : 0;
       els.forEach((d, k) => {
         const left = k % 2 === 0, row = Math.floor(k / 2) % rows, stag = (row % 2) * size * .18;
-        let x = roomy ? (left ? (g - size) / 2 + stag : vw - g + (g - size) / 2 - stag) : (left ? 4 : vw - size - 4);
+        const x = left ? (g - size) / 2 + stag : vw - g + (g - size) / 2 - stag;
         const y = rows > 1 ? y0 + row * step + (left ? 0 : step * .35) : y0 + (left ? 0 : (y1 - y0) * .5);
         d.style.cssText = `left:${x}px;top:${Math.max(y0, Math.min(y, y1))}px;--s:${size}px;--c:${d.dataset.c};--d:${5 + (k % 4) * 1.3}s;--dl:-${k * 0.9}s`;
-        d.style.display = roomy ? '' : 'none'; // no empty margins on small screens, so no floating photos there
       });
     });
   }
@@ -219,8 +219,7 @@
       modal.style.width = Math.min(560, vw - 24) + 'px'; modal.style.height = '';
       modal.innerHTML = `<div class="text solo">${textHTML(it)}</div>${nav}<button class="x" id="close" aria-label="Close">✕</button>`;
     } else {
-      const narrow = vw < 700;
-      const Wmax = Math.min(980, vw - 24), Hmax = Math.min(580, vh * .9), Wc = Wmax * (narrow ? .5 : .46);
+      const Wmax = Math.min(980, vw - 24), Hmax = Math.min(580, vh * .9), Wc = Wmax * .46;
       const w = [], f = [];
       for (let i = 0; i < n; i++) { w.push(W_SEQ[i % 6]); f.push(i === 0 || i === n - 1 ? 0 : [.34, .08][(i - 1) % 2]); }
       const h = w.map((x, i) => x * Math.sqrt(1 - f[i] * f[i])), yc = [w[0]];
@@ -439,8 +438,6 @@
     shapes[k].style.transform = `translate(${p[0]}vw,${p[1]}vh) rotate(${p[2]}deg)`;
   });
 
-  let booted = false;
-
   let needQuiet = false; // after a page change, ignore wheel events until the previous swipe's inertia has died away
   function go(n, force) {
     n = Math.max(0, Math.min(N - 1, n));
@@ -472,7 +469,7 @@
     while (el && el !== document.body) {
       if (el.classList && el.classList.contains('panel')) {
         const max = el.scrollHeight - el.clientHeight;
-        if ((dir > 0 && el.scrollTop < max - 2) || (dir < 0 && el.scrollTop > 2)) return { el };
+        if ((dir > 0 && el.scrollTop < max - 2) || (dir < 0 && el.scrollTop > 2)) return true;
         break;
       }
       el = el.parentElement;
@@ -549,6 +546,6 @@
   panels.forEach((p, i) => p.classList.add(i > start ? 'after' : 'before'));
   place(start);
   requestAnimationFrame(() => requestAnimationFrame(() => {
-    cur = -1; go(start, true); booted = true;
+    cur = -1; go(start, true);
   }));
 })();
