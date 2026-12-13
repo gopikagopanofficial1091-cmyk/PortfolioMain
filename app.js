@@ -441,6 +441,7 @@
 
   let booted = false;
 
+  let needQuiet = false; // after a page change, ignore wheel events until the previous swipe's inertia has died away
   function go(n, force) {
     n = Math.max(0, Math.min(N - 1, n));
     if ((n === cur && !force) || lock) return;
@@ -450,7 +451,7 @@
       p.classList.toggle('before', i < n);
       p.classList.toggle('after', i > n);
     });
-    cur = n;
+    cur = n; needQuiet = true;
     $$('#nav button').forEach((b, i) => b.classList.toggle('on', i === n));
     $$('#dots i').forEach((b, i) => b.classList.toggle('on', i === n));
     $('#cur').textContent = String(n + 1).padStart(2, '0');
@@ -492,6 +493,7 @@
     const hit = inner(e.target, Math.sign(d));
     if (hit) { edgeOk = false; return; }
     e.preventDefault();
+    if (needQuiet) { if (gap > 400) needQuiet = false; else { acc = 0; return; } } // still the same swipe's momentum
     if (gap > 380) edgeOk = true;            // a new gesture started while at the page edge
     if (overflows() && !edgeOk) { acc = 0; return; } // still the same gesture / inertia that reached the end
     acc += d; clearTimeout(accT); accT = setTimeout(() => (acc = 0), 160);
@@ -508,6 +510,7 @@
       else if (k === 'ArrowLeft') { e.preventDefault(); goPop(-1); }
       return;
     }
+    if (e.repeat && ['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'ArrowLeft', 'ArrowUp', 'PageUp'].includes(k)) { e.preventDefault(); return; } // holding a key must not skip pages
     const vert = { ArrowDown: 1, PageDown: 1, ' ': 1, ArrowUp: -1, PageUp: -1 }[k];
     if (vert && overflows()) {
       const p = panels[cur], atEnd = vert > 0 ? p.scrollTop >= p.scrollHeight - p.clientHeight - 2 : p.scrollTop <= 2;
