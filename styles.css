@@ -58,7 +58,6 @@ mark{background:linear-gradient(transparent 58%,var(--yellow) 58% 92%,transparen
 .pill{display:inline-block;padding:10px 20px;border:1.5px solid var(--ink);border-radius:99px;font-size:.88rem;font-weight:500;text-decoration:none;transition:.3s var(--ease);background:#fff}
 .pill:hover{transform:translateY(-3px);box-shadow:0 6px 0 var(--yellow)}
 .pill.solid{background:var(--purple);border-color:var(--purple);color:#fff}
-.pill.ghost{border-color:var(--orange);color:var(--orange)}
 .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 
 /* image frames (cover only) */
@@ -85,9 +84,6 @@ h1{font-family:var(--serif);font-weight:900;font-size:clamp(3.4rem,10vw,8.6rem);
 @media(prefers-reduced-motion:reduce){.stats{animation:none}}
 @media(max-width:520px){.stats b{font-size:1.7rem}.stats span{font-size:.74rem}}
 .hero-art{position:relative;justify-self:center;width:min(100%,340px)}
-.cover-frame{position:relative}
-.cover-frame::before{content:"";position:absolute;inset:18px -18px -18px 18px;background:var(--yellow);z-index:0}
-.cover-frame::after{content:"";position:absolute;width:90px;height:26px;background:rgba(238,124,52,.75);top:-12px;left:50%;transform:translateX(-50%) rotate(-3deg);z-index:2}
 .frame.tall{aspect-ratio:4/5;width:100%;z-index:1;box-shadow:0 0 0 6px #fff}
 .frame.polaroid{position:absolute;width:38%;aspect-ratio:1;left:-14%;bottom:-8%;transform:rotate(-6deg);z-index:3;border:5px solid #fff;outline:1.5px solid var(--ink)}
 .caption{position:absolute;left:-8%;right:-8%;top:calc(100% + 54px);text-align:center;font-size:1.05rem;font-weight:500;line-height:1.35;color:var(--ink);z-index:2}
@@ -241,16 +237,8 @@ h1{font-family:var(--serif);font-weight:900;font-size:clamp(3.4rem,10vw,8.6rem);
 .lb img{max-width:min(92vw,900px);max-height:88vh;border-radius:16px;border:3px solid #fff}
 
 @media(max-width:860px){
-  .hero{grid-template-columns:1fr;gap:46px}
-  .hero-art{width:min(70%,300px);margin-bottom:140px}
-  .panel::before,.panel::after{display:none}
-  .mast{flex-wrap:wrap;padding:10px 16px}.mast::after{display:none}
+  .mast{flex-wrap:wrap}.mast::after{display:none}
   #nav{order:3;width:100%}.count{display:none}
-  .panel{padding-top:112px}
-  
-}
-@media(max-width:520px){ /* phones: 2x2 nav buttons */
-  .hero .btns .pill{flex-basis:calc((100% - 14px)/2)}
 }
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;transition-delay:0s!important}.fl{animation:none}}
 
@@ -335,9 +323,9 @@ h1{font-family:var(--serif);font-weight:900;font-size:clamp(3.4rem,10vw,8.6rem);
   .card p.d,.card .chips,.card .via{display:none}
   .card .more{display:block;margin:0;padding-top:3px;font-size:.66rem}
   /* project cards: small thumbnail beside the title */
-  .g3[data-sec="work"] .card{display:grid;grid-template-columns:46px 1fr;column-gap:9px;row-gap:1px;text-align:left;align-items:center;justify-items:start;padding:9px 9px}
+  .g3[data-sec="work"] .card{display:grid;grid-template-columns:56px 1fr;column-gap:9px;row-gap:1px;text-align:left;align-items:center;justify-items:start;padding:9px 9px}
   .g3[data-sec="work"] .card .more{display:none}
-  .g3[data-sec="work"] .card .thumb{grid-row:1/span 2;width:46px;height:46px;aspect-ratio:1;margin:0;border-width:1.5px}
+  .g3[data-sec="work"] .card .thumb{grid-row:1/span 2;width:56px;height:56px;aspect-ratio:1;margin:0;border-width:1.5px}
   .g3[data-sec="work"] .card .thumb .tl{font-size:.6rem;padding:2px}
   .g3[data-sec="work"] .card .date{align-self:end}
   .g3[data-sec="work"] .card h3{align-self:start;font-size:.88rem}
@@ -411,11 +399,10 @@ h1{font-family:var(--serif);font-weight:900;font-size:clamp(3.4rem,10vw,8.6rem);
   .card .more{padding-top:6px;font-size:.76rem}
   .g3[data-sec="work"] .card .more{display:none}
   .g3[data-sec="work"] .card p.d,.g3[data-sec="work"] .card .via{display:none}
-  .thumb{aspect-ratio:16/5;margin-bottom:6px}
+  .thumb{margin-bottom:6px}
   .thumb .tl{font-size:1rem}
   /* capabilities */
   .head .chips{margin-top:12px}
-  #cap-grid>*{flex:0 0 calc((100% - 3 * var(--gap)) / 4)}
   .tile{padding:12px 11px;gap:4px}
   .tile .chips{display:none}
   /* credentials */
@@ -439,7 +426,6 @@ h1{font-family:var(--serif);font-weight:900;font-size:clamp(3.4rem,10vw,8.6rem);
 }
 /* shorter laptop screens: drop the picture strips so pages still fit */
 @media(min-width:861px) and (max-height:900px){
-  .thumb{aspect-ratio:16/5.4}
   .head p{display:none}
   .cthumb{height:30px}
   .blk.edu:has(.edu-img){grid-template-columns:32% 1fr}
@@ -456,14 +442,10 @@ h1{font-family:var(--serif);font-weight:900;font-size:clamp(3.4rem,10vw,8.6rem);
   .head .no{display:none}
   .subh{margin:12px 0 8px}
   .hero h1{font-size:clamp(3rem,7vw,5.2rem)}
-}
-@media(min-width:861px) and (max-height:760px){
-  .thumb{aspect-ratio:16/3.2}
   .blk.edu:has(.edu-img) .edu-img{aspect-ratio:3/2}
   .cthumb{height:26px}
 }
 @media(min-width:861px) and (max-height:820px){
-  .thumb{aspect-ratio:16/3.4}
   .head h2{font-size:clamp(1.8rem,3vw,2.5rem)}
   .head .no{display:none}
   .head{margin-bottom:10px}
@@ -482,13 +464,63 @@ h1{font-family:var(--serif);font-weight:900;font-size:clamp(3.4rem,10vw,8.6rem);
 @media(min-width:861px) and (max-width:1099px){
   #work-track .thumb{aspect-ratio:16/8}
 }
-@media(max-width:860px){
-  .g3[data-sec="work"] .card{grid-template-columns:56px 1fr}
-  .g3[data-sec="work"] .card .thumb{width:56px;height:56px}
-}
 @media(min-width:861px) and (max-width:1099px) and (max-height:900px){ #work-track .thumb{aspect-ratio:16/5} }
 /* show each thumbnail in full (no cropping), on a clean background */
 .thumb.ok{background:#fff}
 .thumb.ok .tl{visibility:hidden}
 .thumb:not(.logo) img{object-fit:contain;object-position:center}
-@media(min-width:1100px){ #work .wide{max-width:1300px} }
+
+/* ===== Roles, Toolkit and Credentials: use the full width and height, bigger type (matches Projects) ===== */
+@media(min-width:1100px){
+  .wide{max-width:1300px}
+  #roles-track,#cap-grid{--gap:22px}
+  #roles-track .card{min-height:clamp(150px,21vh,240px);justify-content:center;gap:6px;padding:20px 18px 16px;box-shadow:6px 6px 0 var(--c)}
+  #roles-track .card:hover{box-shadow:9px 9px 0 var(--c)}
+  #cap-grid .tile{min-height:clamp(120px,18vh,200px);justify-content:center;gap:8px;padding:20px 18px}
+  #capabilities .head .chips{max-width:1120px;margin-inline:auto;gap:9px}
+}
+/* tall screens (900px and up): full-size type */
+@media(min-width:1100px) and (min-height:861px){
+  #roles .head h2,#capabilities .head h2{font-size:clamp(2.4rem,4vw,3.4rem)}
+  #roles .head p,#capabilities .head p{display:block;font-size:1rem;max-width:60ch}
+  #roles .head,#capabilities .head{margin-bottom:26px}
+  #roles-track .card .more{font-size:.86rem;padding-top:12px}
+  #capabilities .head .chips span,#capabilities .head .chips .lnk{font-size:.9rem;padding:7px 16px}
+  #cap-grid .tile b{font-size:1.3rem}
+  #cap-grid .tile small{font-size:.95rem;line-height:1.5}
+  /* credentials */
+  #edu{--gap:22px}
+  .blk.edu{padding:16px 20px}
+  .blk.edu h3{font-size:1.3rem}
+  .blk.edu .s{font-size:.98rem}
+  .blk.edu p{font-size:.88rem}
+  #certs{--gap:14px}
+  .tile.cert b{font-size:.95rem}
+  .tile.cert small{font-size:.78rem}
+  .cthumb{height:40px}
+}
+/* shorter screens: a step up from before, still never crowded */
+@media(min-width:1100px) and (max-height:860px){
+  #roles .head h2,#capabilities .head h2{font-size:clamp(2rem,3.4vw,2.8rem)}
+  #roles-track .card h3{font-size:1.28rem}
+  #roles-track .card .org{font-size:.88rem}
+  #cap-grid .tile b{font-size:1.15rem}
+  #cap-grid .tile small{font-size:.86rem}
+  #capabilities .head .chips span,#capabilities .head .chips .lnk{font-size:.82rem;padding:5px 13px}
+}
+
+/* widths per page: Roles stays inside the floating-logo gutters; Toolkit and Credentials open up like Projects */
+@media(min-width:1100px){
+  #roles .wide{max-width:1060px}
+  #roles-track{max-width:1060px;--gap:20px}
+  #roles-track .card .date{font-size:.7rem;letter-spacing:.08em}
+  #cap-grid{max-width:1280px}
+  #capabilities .head .chips{max-width:1200px}
+  #edu,#certs{max-width:1280px}
+}
+@media(min-width:1100px) and (min-height:861px){
+  #roles-track .card{min-height:clamp(170px,24vh,260px)}
+  #roles-track .card h3{font-size:1.32rem}
+  #roles-track .card .org{font-size:.92rem}
+  #cap-grid .tile{min-height:clamp(130px,19vh,210px)}
+}
