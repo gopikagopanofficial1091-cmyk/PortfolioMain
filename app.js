@@ -207,7 +207,15 @@
     const nav = list.length > 1
       ? `<div class="rnav${n0 ? '' : ' solo'}" style="--nw:${n0 ? 'var(--wc)' : '100%'}"><button id="rp" aria-label="Previous">←</button><b>${P.i + 1} / ${list.length}</b><button id="rn" aria-label="Next">→</button></div>` : '';
     const vw = innerWidth, vh = innerHeight;
-    if (!n) {
+    if (vw < 860) {
+      // phones: a full-width bottom sheet; photos become a small tap-to-enlarge row above the text
+      const strip = n0 ? `<div class="pstrip">${IM.slice(0, 5).map((u, i) => `<button class="pth" data-i="${i}" aria-label="Open image ${i + 1}" style="border-color:${PAL[i % 6]}"><img src="${u}" alt=""></button>`).join('')}</div>` : '';
+      modal.style.width = '100%'; modal.style.height = '';
+      modal.innerHTML = `<div class="text solo sheet">${strip}${textHTML(it)}</div>${nav}<button class="x" id="close" aria-label="Close">✕</button>`;
+      $$('.pth', modal).forEach((b) => {
+        b.onclick = () => { lb.innerHTML = `<img src="${IM[+b.dataset.i]}" alt="">`; lb.classList.add('on'); };
+      });
+    } else if (!n) {
       modal.style.width = Math.min(560, vw - 24) + 'px'; modal.style.height = '';
       modal.innerHTML = `<div class="text solo">${textHTML(it)}</div>${nav}<button class="x" id="close" aria-label="Close">✕</button>`;
     } else {
@@ -414,7 +422,7 @@
   panels.forEach((p, i) => { const n = $('.no', p); if (n) n.textContent = '№ ' + String(i + 1).padStart(2, '0'); });
   $('#tot').textContent = String(N).padStart(2, '0');
 
-  $('#nav').innerHTML = panels.map((p, i) => `<button data-go="${i}">${p.dataset.title}</button>`).join('');
+  $('#nav').innerHTML = panels.map((p, i) => `<button data-go="${i}"><span class="nl">${p.dataset.title}</span><span class="ns">${p.dataset.short || p.dataset.title}</span></button>`).join('');
   $('#dots').innerHTML = panels.map((p, i) => `<i data-go="${i}" title="${p.dataset.title}"></i>`).join('');
 
   // x,y (vw/vh) + rotation for shapes a..e on each section
