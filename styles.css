@@ -26,7 +26,7 @@ a{color:inherit}
 .mast::after{content:"";position:absolute;left:clamp(20px,5vw,72px);right:clamp(20px,5vw,72px);bottom:-5px;height:1px;background:var(--ink)}
 .brand{font-family:var(--serif);font-weight:900;font-size:1.25rem;text-decoration:none;white-space:nowrap}
 .brand span{color:var(--orange)}
-#nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+#nav{display:flex;gap:4px}
 #nav button{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;color:var(--muted);position:relative;white-space:nowrap}
 #nav button::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:2px;background:var(--orange);transform:scaleX(0);transition:transform .4s var(--ease)}
 #nav button:hover{color:var(--ink)}
@@ -206,20 +206,6 @@ h1{font-family:var(--serif);font-weight:900;font-size:clamp(3.4rem,10vw,8.6rem);
 #dots i{width:8px;height:8px;border-radius:50%;background:var(--line);cursor:pointer;transition:.4s var(--ease)}
 #dots i.on{width:26px;border-radius:6px;background:var(--orange)}
 
-/* navigation guidance */
-.nextcue{position:fixed;left:50%;bottom:68px;z-index:19;transform:translate(-50%,16px);opacity:0;visibility:hidden;pointer-events:none;
-  background:var(--purple);color:#fff;border:1.5px solid var(--ink);border-radius:14px;padding:8px 22px 9px;font-size:.92rem;font-weight:600;line-height:1.25;
-  box-shadow:4px 4px 0 var(--yellow);transition:opacity .4s,transform .5s var(--ease),visibility 0s .4s;display:flex;flex-direction:column;align-items:center}
-.nextcue small{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;opacity:.8}
-.nextcue.on{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0);transition-delay:0s}
-.nextcue:hover{box-shadow:6px 6px 0 var(--yellow)}
-.nextcue span{display:inline-block;animation:nudge 1.2s ease-in-out infinite}
-.navhint{position:fixed;left:50%;bottom:72px;z-index:19;transform:translate(-50%,12px);opacity:0;visibility:hidden;cursor:pointer;
-  background:#fff;border:1.5px solid var(--ink);border-radius:99px;padding:8px 18px;font-size:.82rem;color:var(--ink);white-space:nowrap;
-  box-shadow:3px 3px 0 var(--yellow);transition:opacity .5s,transform .5s var(--ease),visibility 0s .5s}
-.navhint.on{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s}
-.navhint b{display:inline-block;min-width:1.5em;text-align:center;padding:0 4px;border:1px solid var(--ink);border-radius:5px;background:var(--butter);font-size:.78rem}
-@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
 
 /* detail pop-up */
 .veil{position:fixed;inset:0;background:rgba(31,26,43,.45);display:grid;place-items:center;opacity:0;visibility:hidden;transition:.35s;z-index:50}
@@ -266,7 +252,7 @@ h1{font-family:var(--serif);font-weight:900;font-size:clamp(3.4rem,10vw,8.6rem);
 @media(max-width:520px){ /* phones: 2x2 nav buttons */
   .hero .btns .pill{flex-basis:calc((100% - 14px)/2)}
 }
-@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;transition-delay:0s!important}.fl,.nextcue span{animation:none}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;transition-delay:0s!important}.fl{animation:none}}
 
 /* protected-download pop-up */
 .gate{position:fixed;inset:0;background:rgba(31,26,43,.5);display:grid;place-items:center;padding:16px;opacity:0;visibility:hidden;transition:.3s;z-index:80}
@@ -384,15 +370,65 @@ h1{font-family:var(--serif);font-weight:900;font-size:clamp(3.4rem,10vw,8.6rem);
   .pth{width:56px;height:56px;border-radius:50%;border:3px solid var(--lilac);overflow:hidden;padding:0;background:#fff;flex:none}
   .pth img{width:100%;height:100%;object-fit:cover;display:block}
   .rnav button{width:42px;height:42px}
-  .navhint{white-space:normal;text-align:center;width:max-content;max-width:86vw}
 }
 /* short phones: drop the stats ribbon so Home still fits one screen */
 @media(max-width:860px) and (max-height:720px){
   .ribbon{display:none}
   .home-frame{width:80px}
-  .navhint{display:none}
   .tile small,.blk p{display:none}
   .head .chips .lnk{font-size:.66rem;padding:3px 8px}
   .tile{padding:9px 8px}
   .hero{gap:10px}
+}
+
+/* ================= DESKTOP: every page fits one screen (no scrolling inside a page) ================= */
+@media(min-width:861px){
+  .panel{padding-top:92px;padding-bottom:78px}
+  .head{margin-bottom:16px}
+  .head p{margin-top:6px;font-size:.92rem}
+  .subh{margin:18px 0 10px;font-size:1.35rem}
+  .g3{--gap:16px;max-width:1080px}
+  .g3>*{flex:0 0 calc((100% - 3 * var(--gap)) / 4)}
+  .card{min-height:0;padding:14px 12px 12px;gap:3px;box-shadow:4px 4px 0 var(--c)}
+  .card:hover{box-shadow:6px 6px 0 var(--c)}
+  .card h3{font-size:1.08rem}
+  .card .org{font-size:.8rem}
+  .card p.d{font-size:.78rem;-webkit-line-clamp:2}
+  .card .chips,.card .more{display:none}
+  .g3[data-sec="work"] .card p.d,.g3[data-sec="work"] .card .via{display:none}
+  .thumb{aspect-ratio:16/6;margin-bottom:6px}
+  .thumb .tl{font-size:1rem}
+  /* capabilities */
+  .head .chips{margin-top:12px}
+  #cap-grid>*{flex:0 0 calc((100% - 3 * var(--gap)) / 4)}
+  .tile{padding:12px 11px;gap:4px}
+  .tile .chips{display:none}
+  /* credentials */
+  #edu>*{flex:0 0 calc((100% - var(--gap)) / 2)}
+  .edu-img{aspect-ratio:16/5;margin-bottom:6px}
+  .blk{padding:12px 14px}
+  #certs{--gap:10px}
+  #certs>*{flex:0 0 calc((100% - 5 * var(--gap)) / 6)}
+  #certs,#edu{max-width:1120px}
+  .tile.cert{padding:8px 8px}
+  .tile.cert b{font-size:.92rem;line-height:1.2}
+  .tile.cert small{font-size:.74rem}
+  .tile.cert.has-img{flex-direction:column;text-align:center;align-items:center;gap:6px}
+  .tile.cert.has-img .ctext{align-items:center}
+  .cthumb{height:36px}
+  .head h2{font-size:clamp(2rem,3.6vw,3rem)}
+  .head .no{font-size:.8rem}
+  .edu-img{aspect-ratio:16/4}
+}
+/* shorter laptop screens: drop the picture strips so pages still fit */
+@media(min-width:861px) and (max-height:900px){
+  .thumb,.edu-img,.cthumb{display:none}
+  .panel{padding-top:84px}
+}
+@media(min-width:861px) and (max-height:760px){
+  .panel{padding-top:78px;padding-bottom:70px}
+  .head{margin-bottom:10px}
+  .head .no{display:none}
+  .subh{margin:12px 0 8px}
+  .hero h1{font-size:clamp(3rem,7vw,5.2rem)}
 }
