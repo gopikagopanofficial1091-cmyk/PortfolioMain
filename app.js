@@ -453,6 +453,7 @@
     $$('#dots i').forEach((b, i) => b.classList.toggle('on', i === n));
     $('#cur').textContent = String(n + 1).padStart(2, '0');
     panels[n].scrollTop = 0;
+    cancelAnimationFrame(wRaf); wRaf = 0; // stop any eased wheel-scroll from the previous page
     place(n);
     history.replaceState(null, '', '#' + panels[n].id);
   }
@@ -465,16 +466,26 @@
   $('#next').onclick = () => go(cur + 1);
 
   /* ---------- input: wheel, keys, touch ---------- */
-  function inner(el, dir) {
-    while (el && el !== document.body) {
-      if (el.classList && el.classList.contains('panel')) {
-        const max = el.scrollHeight - el.clientHeight;
-        if ((dir > 0 && el.scrollTop < max - 2) || (dir < 0 && el.scrollTop > 2)) return true;
-        break;
-      }
-      el = el.parentElement;
-    }
-    return null;
+  /* Scrolling never depends on what is under the cursor: the current page is always the thing that scrolls. */
+  function canScroll(dir) {
+    const el = panels[cur];
+    if (!el) return false;
+    const max = el.scrollHeight - el.clientHeight;
+    return (dir > 0 && el.scrollTop < max - 2) || (dir < 0 && el.scrollTop > 2);
+  }
+  let wTarget = 0, wRaf = 0;
+  function wheelScroll(dy) {
+    const el = panels[cur], max = el.scrollHeight - el.clientHeight;
+    if (!wRaf) wTarget = el.scrollTop;
+    wTarget = Math.max(0, Math.min(max, wTarget + dy));
+    if (wRaf) return;
+    const step = () => {
+      const p = panels[cur], diff = wTarget - p.scrollTop;
+      if (Math.abs(diff) < 1) { p.scrollTop = wTarget; wRaf = 0; return; }
+      p.scrollTop += diff * 0.28;
+      wRaf = requestAnimationFrame(step);
+    };
+    wRaf = requestAnimationFrame(step);
   }
 
   /* A page taller than the screen scrolls first; reaching its end never flips the page.
@@ -487,9 +498,13 @@
     if (!d) return;
     const now = performance.now(), gap = now - lastWheel;
     lastWheel = now;
-    const hit = inner(e.target, Math.sign(d));
-    if (hit) { edgeOk = false; return; }
-    e.preventDefault();
+    e.preventDefault(); // always handled here, so it behaves the same over cards, text, images or empty space
+    if (Math.abs(e.deltaY) >= Math.abs(e.deltaX) && canScroll(Math.sign(d))) {
+      edgeOk = false;
+      const px = e.deltaMode === 1 ? d * 16 : e.deltaMode === 2 ? d * panels[cur].clientHeight : d;
+      wheelScroll(px);
+      return;
+    }
     if (needQuiet) { if (gap > 400) needQuiet = false; else { acc = 0; return; } } // still the same swipe's momentum
     if (gap > 380) edgeOk = true;            // a new gesture started while at the page edge
     if (overflows() && !edgeOk) { acc = 0; return; } // still the same gesture / inertia that reached the end
@@ -530,7 +545,7 @@
     const horiz = Math.abs(dx) > Math.abs(dy);
     const d = horiz ? dx : dy;
     if (Math.abs(d) < 60) return;
-    if (!horiz && inner(tt, Math.sign(d))) return;
+    if (!horiz && canScroll(Math.sign(d))) return;
     if (!horiz && overflows() && Math.abs(panels[cur].scrollTop - tTop) > 2) return; // this swipe was scrolling the page; swipe again to move on
     go(cur + Math.sign(d));
   }, { passive: true });
