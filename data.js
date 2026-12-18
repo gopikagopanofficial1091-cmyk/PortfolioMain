@@ -168,7 +168,7 @@ window.SITE_DATA = {
   ],
 
   education: [
-    { t: "Master of Business Analytics", s: "University of Technology Sydney", img: "edu-uts.webp", d: "Feb 2025 – Dec 2026", n: "GPA 6.31 / 7.0  (WAM = 80.80) · Business Analytics, Data-Driven Decision Making, Strategic Management" },
+    { t: "Master of Business Analytics", s: "University of Technology Sydney", img: "edu-uts.webp", d: "Feb 2025 – Dec 2026", n: "GPA 6.31 / 7.0 · WAM = 80.80 · Business Analytics, Data-Driven Decision Making, Strategic Management" },
     { t: "BTech, Computer Science Engineering", s: "Rajiv Gandhi Institute of Technology, India", img: "edu-rit.jpeg", d: "Oct 2020 – Jun 2024", n: "GPA 7.86 / 10 · First Class · Data Structures, Systems Thinking, Information Management" }
   ],
   /* CERTIFICATES
