@@ -26,35 +26,35 @@ window.SITE_DATA = {
   imageMax: 12, // most images the site will look for per item
 
   roles: [
-    { id: "role-export-connect", color: "#ee7c34", dates: "Aug 2026 – Nov 2026", short: "Export Connect", title: "Project Intern", org: "Export Connect · Agri-food export consultancy",
+    { id: "role-export-connect", company: "Export Connect", color: "#ee7c34", dates: "Aug 2026 – Nov 2026", short: "Export Connect", title: "Project Intern", org: "Export Connect · Agri-food export consultancy",
       tags: ["Market analysis", "Tools Building", "Scorecards and Presentations"],
       points: ["Modelling: Built a weighted export-potential scorecard ranking 192 crop–market combinations (16 crops, 15 markets).",
                "Stakeholders: Turned it into a Looker Studio dashboard and briefing slides for executives and 5 stakeholder reps.",
                "Research: Synthesised ~5 grower/exporter interviews and 5–10 case studies; prioritised with MoSCoW."],
       skills: ["Market analysis", "Scoring models", "Looker Studio", "Stakeholder briefing", "Prioritisation (MoSCoW)"] },
-    { id: "role-180dc", color: "#f7c948", dates: "Jun 2025 – September 2026", short: "180DC", title: "Vice President", org: "180 Degrees Consulting, UTS",
+    { id: "role-180dc", company: "180 Degrees Consulting", color: "#f7c948", dates: "Jun 2025 – September 2026", short: "180DC", title: "Vice President", org: "180 Degrees Consulting, UTS",
       tags: ["Process design", "KPIs", "Leadership"],
       points: ["Process: Redesigned workflows for a 20+ member club, cutting analyst ramp-up time.",
                "Performance: Built a KPI-aligned competency framework for data-driven talent decisions.",
                "Strategy: Set priorities and benchmarks with senior leadership; tracked delivery against operational metrics."],
       skills: ["Process design", "KPIs", "Stakeholder management", "People analytics"] },
-    { id: "role-wizoona", color: "#b79be0", dates: "May 2024 – Mar 2025", short: "Wizoona", title: "President & Co-Founder", org: "Wizoona · Community startup",
+    { id: "role-wizoona", company: "Wizoona", color: "#b79be0", dates: "May 2024 – Mar 2025", short: "Wizoona", title: "President & Co-Founder", org: "Wizoona · Community startup",
       tags: ["Founding", "Partnerships", "Scaling"],
       points: ["Founding: Scaled a non-profit to 60+ members across two streams in one month.",
                "Partnerships: Secured two university partnerships in Year 1; ran weekly speakers and a newsletter.",
                "Systems: Launched a website and standard onboarding, enabling scale and smooth leadership handovers."],
       skills: ["Founding", "Partnerships", "Community building", "Onboarding design"] },
-    { id: "role-foruppo", color: "#f6a56b", dates: "Dec 2023 – Nov 2024", short: "Foruppo", title: "Project Management Intern → Cohort Lead", org: "Foruppo",
+    { id: "role-foruppo", company: "Foruppo", color: "#f6a56b", dates: "Dec 2023 – Nov 2024", short: "Foruppo", title: "Project Management Intern → Cohort Lead", org: "Foruppo",
       tags: ["Agile", "MVPs", "Team culture"],
       points: ["Agile: Shipped multiple MVPs in 2-week sprints, turning ambiguous briefs into deliverables.",
                "Ownership: Led Debatify end to end (AI chatbot, resource library, transcript archive), managing scope and stakeholders.",
                "Leadership: Promoted twice in three months to Cohort Lead, owning team processes and culture."],
       skills: ["Agile / sprints", "Product MVPs", "Team leadership"] },
-    { id: "role-notetaking", color: "#f7c948", dates: "Feb 2026 – December 2026", short: "UTS Notetaking", title: "Notetaking Assistant", org: "UTS Accessibility Support Program",
+    { id: "role-notetaking", company: "UTS Accessibility Support Program", color: "#f7c948", dates: "Feb 2026 – December 2026", short: "UTS Notetaking", title: "Notetaking Assistant", org: "UTS Accessibility Support Program",
       tags: ["Accessibility", "Clarity"],
       points: ["Providing structured academic support to three students, producing clear and accessible course notes aligned to individual learning needs."],
       skills: ["Accessibility", "Structured writing", "Reliability"] },
-    { id: "role-tedx", color: "#f6a56b", dates: "2022 – 2023", short: "TEDxGECRIT", title: "TEDx Core Organiser", org: "TEDxGECRIT 2023 · Rajiv Gandhi Institute of Technology",
+    { id: "role-tedx", company: "TEDxGECRIT 2023", color: "#f6a56b", dates: "2022 – 2023", short: "TEDxGECRIT", title: "TEDx Core Organiser", org: "TEDxGECRIT 2023 · Rajiv Gandhi Institute of Technology",
       tags: ["Event leadership", "Documentation", "Volunteer management"],
       points: ["Leadership: Led the institution's first TEDx-licensed event with a 70-member volunteer team.",
                "Outcome: Hosted 100+ attendees at 90%+ satisfaction.",
@@ -62,14 +62,25 @@ window.SITE_DATA = {
       skills: ["Event leadership", "Documentation", "Volunteer management"],
       sites: [{ label: "TEDxGECRIT website", url: "https://tedxgecrit.vercel.app/" },
               { label: "TEDxGECRIT on TED.com", url: "https://www.ted.com/tedx/events/54285" }] },
-    { id: "role-revertech", color: "#b79be0", dates: "Sep – Dec 2021", short: "Revertech", title: "Marketing Intern", org: "Revertech IT Solutions Pvt. Ltd",
+    { id: "role-revertech", company: "Revertech IT Solutions", color: "#b79be0", dates: "Sep – Dec 2021", short: "Revertech", title: "Marketing Intern", org: "Revertech IT Solutions Pvt. Ltd",
       tags: ["Campaigns", "Digital marketing"],
       points: ["Contributed to planning and execution of 5+ digital marketing campaigns within a 20-member team, driving enrolment of 20+ students into the company's flagship program."],
       skills: ["Digital campaigns", "Teamwork", "Content"] },
-    { id: "role-mad", color: "#f7b483", dates: "June 2021 – July 2022", short: "MAD", title: "Academic Tutor", org: "Make a Difference",
+    { id: "role-mad", company: "Make a Difference", color: "#f7b483", dates: "June 2021 – July 2022", short: "MAD", title: "Academic Tutor", org: "Make a Difference",
       tags: ["Tutor", "Support Volunteer", "Documentation"],
       points: ["Developed materials for support tutoring as part of the MAD initiative in India across shelter homes and students between the age of 5 and 18."],
-      skills: ["Tutoring", "Documentation and Slide Making", "Class Planning and material preps"] }
+      skills: ["Tutoring", "Documentation and Slide Making", "Class Planning and material preps"] },
+    { id: "role-hospitality", warm: true, company: "Hospitality", color: "#f6a56b", dates: "Part-time · 3 venues", short: "Hospitality", title: "Kobe Wagyu Yakiniku · Subway · 21 Expresso", org: "Kobe Wagyu Yakiniku · Subway · 21 Expresso",
+      tags: ["Part-time", "Teamwork", "Working under pressure"],
+      pointsLabel: "",   // "" = bullets with no heading above them
+      points: ["Busy services taught me to stay steady and decide what comes first.",
+               "Good service depends on clear communication between kitchen, bar and floor.",
+               "Keeping track of orders, drinks and tables at the same time.",
+               "Turning up and being someone the team can count on."],
+      venues: [{ n: "21 Expresso", r: "Waitress & runner", d: "Now" },          // <- add real dates here if you like, e.g. "2025 – now"
+               { n: "Subway (various stores)", r: "Sandwich artist", d: "1 yr" },
+               { n: "Kobe Wagyu Yakiniku", r: "FOH runner & bar staff", d: "1 yr" }],
+      skills: ["Teamwork", "Multitasking", "Reliability"] }
   ],
 
   /* PROJECTS & TOOLS: things I built myself (websites, apps, frameworks).
@@ -139,28 +150,31 @@ window.SITE_DATA = {
       roles: ["role-tedx"], under: [] } */
   ],
 
+  /* SKILLS PAGE: g = "hard" or "soft" (which panel it sits in), lv = level from 1 to 5 (Learning, Basic, Working, Advanced, Expert).
+     !! The levels below are PLACEHOLDERS. Set your own honestly: they are the first thing an interviewer may ask about. !!
+     Toolkit items without an lv are listed under "Also use" with no bar. */
   /* LINKS: roles = ids from "roles" above, work = ids from "work" above,
      under = plain-text labels for sources that are not a role (a degree, a certificate...). */
   capabilities: [
-    { t: "Structured problem-solving", d: "Ambiguous briefs turned into scoped, testable deliverables.", roles: ["role-export-connect", "role-180dc", "role-foruppo"], work: ["proj-momentus-mo"] },
-    { t: "Data-driven decisions", d: "Evidence-led recommendations built on analytics tooling.", roles: ["role-export-connect", "role-180dc"], work: ["tool-export-dashboard", "tool-evaluation"] },
-    { t: "Process design", d: "Workflows and onboarding that scale and survive hand-overs.", roles: ["role-180dc", "role-wizoona", "role-foruppo"], work: ["tool-evaluation"] },
-    { t: "Stakeholder engagement", d: "Senior leadership, universities and cross-functional teams.", roles: ["role-export-connect", "role-180dc", "role-wizoona", "role-foruppo", "role-tedx"], work: ["tool-export-dashboard", "proj-debate"] },
-    { t: "Agile delivery", d: "Sprints, MoSCoW, charters, OKRs and WBS; Google PM certified.", roles: ["role-foruppo", "role-export-connect"], work: ["proj-debate", "proj-career-crafter", "proj-quibate", "proj-voicebox", "proj-plant-pals"], under: ["Google PM Certificate"] },
-    { t: "Change & risk", d: "Leadership transitions, team scaling and run-sheet discipline.", roles: ["role-wizoona", "role-tedx"], work: [] },
-    { t: "Leadership & team building", d: "Founding, leading and growing teams, from 20 members to 70+.", roles: ["role-180dc", "role-wizoona", "role-foruppo", "role-tedx"], work: ["tool-evaluation"] },
-    { t: "Communication & documentation", d: "Briefings, run sheets, slides and notes others can act on.", roles: ["role-export-connect", "role-tedx", "role-notetaking", "role-mad", "role-revertech"], work: [] }
+    { t: "Structured problem-solving", g: "hard", lv: 5, d: "Ambiguous briefs turned into scoped, testable deliverables.", roles: ["role-export-connect", "role-180dc", "role-foruppo"], work: ["proj-momentus-mo"] },
+    { t: "Data-driven decisions", g: "hard", lv: 4, d: "Evidence-led recommendations built on analytics tooling.", roles: ["role-export-connect", "role-180dc"], work: ["tool-export-dashboard", "tool-evaluation"] },
+    { t: "Process design", g: "hard", lv: 4, d: "Workflows and onboarding that scale and survive hand-overs.", roles: ["role-180dc", "role-wizoona", "role-foruppo"], work: ["tool-evaluation"] },
+    { t: "Stakeholder engagement", g: "soft", lv: 5, d: "Senior leadership, universities and cross-functional teams.", roles: ["role-export-connect", "role-180dc", "role-wizoona", "role-foruppo", "role-tedx"], work: ["tool-export-dashboard", "proj-debate"] },
+    { t: "Agile delivery", g: "hard", lv: 4, d: "Sprints, MoSCoW, charters, OKRs and WBS; Google PM certified.", roles: ["role-foruppo", "role-export-connect"], work: ["proj-debate", "proj-career-crafter", "proj-quibate", "proj-voicebox", "proj-plant-pals"], under: ["Google PM Certificate"] },
+    { t: "Change & risk", g: "hard", lv: 3, d: "Leadership transitions, team scaling and run-sheet discipline.", roles: ["role-wizoona", "role-tedx"], work: [] },
+    { t: "Leadership & team building", g: "soft", lv: 5, d: "Founding, leading and growing teams, from 20 members to 70+.", roles: ["role-180dc", "role-wizoona", "role-foruppo", "role-tedx"], work: ["tool-evaluation"] },
+    { t: "Communication & documentation", g: "soft", lv: 4, d: "Briefings, run sheets, slides and notes others can act on.", roles: ["role-export-connect", "role-tedx", "role-notetaking", "role-mad", "role-revertech", "role-hospitality"], work: [] }
   ],
   toolkit: [
-    { t: "Python", under: ["MBAn, UTS", "Independent projects"] },
-    { t: "SQL", under: ["MBAn, UTS projects"] },
-    { t: "Power BI", under: ["MBAn, UTS projects"] },
-    { t: "Tableau", under: ["MBAn, UTS projects"] },
+    { t: "Python", lv: 3, under: ["MBAn, UTS", "Independent projects"] },
+    { t: "SQL", lv: 4, under: ["MBAn, UTS projects"] },
+    { t: "Power BI", lv: 4, under: ["MBAn, UTS projects"] },
+    { t: "Tableau", lv: 3, under: ["MBAn, UTS projects"] },
     { t: "Looker Studio", roles: ["role-export-connect"], work: ["tool-export-dashboard"], under: ["MBAn, UTS projects"] },
-    { t: "Excel (Advanced / Pivot Tables)", roles: ["role-export-connect", "role-180dc"], under: ["MBAn, UTS"] },
+    { t: "Excel (Advanced / Pivot Tables)", lv: 5, roles: ["role-export-connect", "role-180dc"], under: ["MBAn, UTS"] },
     { t: "Google Suite", roles: ["role-export-connect", "role-foruppo"], work: ["proj-plant-pals"], under: ["Google PM Certificate"] },
     { t: "Microsoft Office Suite", roles: ["role-180dc", "role-export-connect"] },
-    { t: "AI tools & agents", roles: ["role-export-connect", "role-foruppo"], work: ["tool-linkedin", "proj-momentus-mo", "proj-debate"], under: ["Self-initiated"] },
+    { t: "AI tools & agents", lv: 4, roles: ["role-export-connect", "role-foruppo"], work: ["tool-linkedin", "proj-momentus-mo", "proj-debate"], under: ["Self-initiated"] },
     { t: "Botpress", roles: ["role-foruppo"], work: ["proj-momentus-mo", "proj-debate"], under: ["Self-initiated"] },
     { t: "Web builders (Framer, Webflow, WordPress)", roles: ["role-foruppo"], work: ["proj-debate", "proj-career-crafter", "proj-quibate", "proj-voicebox"] },
     { t: "GitHub & Vercel", under: ["Independent projects"] },
@@ -168,27 +182,35 @@ window.SITE_DATA = {
   ],
 
   education: [
-    { t: "Master of Business Analytics", s: "University of Technology Sydney", img: "edu-uts.webp", d: "Feb 2025 – Dec 2026", n: "GPA 6.31 / 7.0 · WAM = 80.80 · Business Analytics, Data-Driven Decision Making, Strategic Management" },
+    { t: "Master of Business Analytics", s: "University of Technology Sydney", img: "edu-uts.webp", d: "Feb 2025 – Dec 2026", n: "GPA 6.31 / 7.0  (WAM = 80.80) · Business Analytics, Data-Driven Decision Making, Strategic Management" },
     { t: "BTech, Computer Science Engineering", s: "Rajiv Gandhi Institute of Technology, India", img: "edu-rit.jpeg", d: "Oct 2020 – Jun 2024", n: "GPA 7.86 / 10 · First Class · Data Structures, Systems Thinking, Information Management" }
   ],
+  /* ENGLISH TESTS: fill in score (and date) to show the English card on the Education page.
+     max = the test maximum (PTE 90, IELTS 9). While score is null the card stays hidden. */
+  english: [
+    { t: "PTE Academic",  score: null, max: 90, date: "" },   // e.g. score: 79, date: "Mar 2026"
+    { t: "IELTS Academic", score: null, max: 9,  date: "" }    // e.g. score: 7.5, date: "Aug 2025"
+  ],
   /* CERTIFICATES
+     g = which theme panel: "pm" (project management), "career" or "vol" (volunteering & leadership).
+     group + sh = certificates with the same group collapse into one row; sh is the short chip label.
      t = name, by = issuer, score = optional, date = shown on the tile (e.g. "Apr 2025"),
      img = optional file name in /images (e.g. "cert-agile-project-management.jpeg").
      With an img, the tile shows a small thumbnail that opens bigger on click.
      To add one: drop the image in /images, then fill in img and date on the line below.
      (PDF? Save or export it as a .png or .jpg first.) */
   certs: [
-{ t: "UTS SOUL Badge & Award: Volunteering", by: "UTS", score: "", date: "Nov 2026", img: "cert-soul-award-uts.png" },
-{ t: "UTS BUILD: Volunteering", by: "UTS", score: "", date: "Nov 2025", img: "cert-uts-build.png" },
-{ t: "batyr 2025 Student Ambassador", by: "batyr · UTS", score: "", date: "Nov 2025", img: "cert-batyr-student-ambassador.png" },
-{ t: "Agile Project Management", by: "Google", score: "95.50%", date: "Apr 2025", img: "cert-agile-project-management.jpeg" },
-{ t: "WIL to Work Program 2025", by: "UTS Careers", score: "", date: "Mar 2025", img: "cert-wil-to-work.png" },
-{ t: "Project Execution: Running the Project", by: "Google", score: "96.48%", date: "Dec 2024", img: "cert-google-project-execution.jpeg" },
-{ t: "NPTEL: Project Management", by: "NPTEL", score: "60%", date: "May 2024", img: "cert-nptel-pm.png" },
-{ t: "Project Planning: Putting It All Together", by: "Google", score: "99.00%", date: "Jan 2024", img: "cert-google-project-planning.jpeg"},
-{ t: "Project Initiation: Starting a Successful Project", by: "Google", score: "99.45%", date: "Nov 2023", img: "cert-google-project-initiation.jpeg" },
-{ t: "Foundations of Project Management", by: "Google", score: "91.53%", date: "Oct 2023", img: "cert-google-pm-foundations.jpeg" },
-{ t: "TED Organizer for TEDxGECRIT 2023", by: "TED", score: "", date: "Sept 2023", img: "cert-ted.jpeg" },
-{ t: "Academic Support Volunteer", by: "Make a Difference (MAD)", score: "", date: "July 2022", img: "cert-mad.png" }
+{ g: "vol", t: "UTS SOUL Badge & Award: Volunteering", by: "UTS", score: "", date: "Nov 2026", img: "cert-soul-award-uts.png" },
+{ g: "vol", t: "UTS BUILD: Volunteering", by: "UTS", score: "", date: "Nov 2025", img: "cert-uts-build.png" },
+{ g: "vol", t: "batyr 2025 Student Ambassador", by: "batyr · UTS", score: "", date: "Nov 2025", img: "cert-batyr-student-ambassador.png" },
+{ g: "pm", group: "Google Project Management Certificate", sh: "Agile", t: "Agile Project Management", by: "Google", score: "95.50%", date: "Apr 2025", img: "cert-agile-project-management.jpeg" },
+{ g: "career", t: "WIL to Work Program 2025", by: "UTS Careers", score: "", date: "Mar 2025", img: "cert-wil-to-work.png" },
+{ g: "pm", group: "Google Project Management Certificate", sh: "Execution", t: "Project Execution: Running the Project", by: "Google", score: "96.48%", date: "Dec 2024", img: "cert-google-project-execution.jpeg" },
+{ g: "pm", t: "NPTEL: Project Management", by: "NPTEL", score: "60%", date: "May 2024", img: "cert-nptel-pm.png" },
+{ g: "pm", group: "Google Project Management Certificate", sh: "Planning", t: "Project Planning: Putting It All Together", by: "Google", score: "99.00%", date: "Jan 2024", img: "cert-google-project-planning.jpeg"},
+{ g: "pm", group: "Google Project Management Certificate", sh: "Initiation", t: "Project Initiation: Starting a Successful Project", by: "Google", score: "99.45%", date: "Nov 2023", img: "cert-google-project-initiation.jpeg" },
+{ g: "pm", group: "Google Project Management Certificate", sh: "Foundations", t: "Foundations of Project Management", by: "Google", score: "91.53%", date: "Oct 2023", img: "cert-google-pm-foundations.jpeg" },
+{ g: "vol", t: "TED Organizer for TEDxGECRIT 2023", by: "TED", score: "", date: "Sept 2023", img: "cert-ted.jpeg" },
+{ g: "vol", t: "Academic Support Volunteer", by: "Make a Difference (MAD)", score: "", date: "July 2022", img: "cert-mad.png" }
   ]
 };
