@@ -30,8 +30,11 @@
   const WCOL = ['#f7c948', '#b79be0', '#f6a56b'];
   const slug = (t) => 'skill-' + t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const roles = D.roles.map((r) => ({
-    sec: 'roles', id: r.id, color: r.color, meta: r.dates, title: r.title, sub: r.org, short: r.short || r.org,
-    list: r.points, listLabel: 'Achievements', chips: r.skills || [], chipsLabel: 'Skills', tags: r.tags || [], imgs: [], sites: r.sites || []
+    sec: 'roles', id: r.id, color: r.color, warm: !!r.warm, meta: r.dates,
+    title: r.company || r.title, sub: r.company ? r.title : r.org,            // organisation leads, role underneath
+    where: r.company && r.org && r.org !== r.company && r.org !== r.title ? r.org : '', venues: r.venues || [],
+    short: r.short || r.org,
+    list: r.points, listLabel: r.pointsLabel !== undefined ? r.pointsLabel : 'Achievements', chips: r.skills || [], chipsLabel: 'Skills', tags: r.tags || [], imgs: [], sites: r.sites || []
   }));
   const work = D.work.map((w, n) => ({
     sec: 'work', id: w.id, kind: w.kind, color: WCOL[n % 3], meta: w.kind + ' · ' + w.tag, title: w.title,
@@ -43,11 +46,11 @@
   }));
   const caps = D.capabilities.map((c, n) => ({
     sec: 'skills', id: slug(c.t), color: WCOL[n % 3], meta: 'Capability', title: c.t, desc: c.d, chips: [], tags: [], imgs: [],
-    roleIds: c.roles || [], workIds: c.work || [], under: c.under || [], isCap: true
+    roleIds: c.roles || [], workIds: c.work || [], under: c.under || [], isCap: true, g: c.g, lv: c.lv
   }));
   const tools = D.toolkit.map((c, n) => ({
     sec: 'skills', id: slug(c.t), color: WCOL[n % 3], meta: 'Tool / skill', title: c.t, chips: [], tags: [], imgs: [],
-    roleIds: c.roles || [], workIds: c.work || [], under: c.under || []
+    roleIds: c.roles || [], workIds: c.work || [], under: c.under || [], lv: c.lv
   }));
   const skills = caps.concat(tools);
   const SEC = {
@@ -111,7 +114,7 @@
     S.track.innerHTML = S.shown.map((it, i) => {
       const via = it.sec === 'work' && (it.roleIds.length || it.under.length)
         ? `<p class="via">↳ ${pick('roles', it.roleIds).map((r) => r.short).concat(it.under).join(' · ')}</p>` : '';
-      return `<button class="card" data-i="${i}" style="--c:${it.color}">${it.sec === 'work' ? thumbHTML(it) : ''}<span class="date">${it.meta}</span><h3>${it.title}</h3>` +
+      return `<button class="card${it.warm ? ' warm' : ''}" data-i="${i}" style="--c:${it.color}">${it.sec === 'work' ? thumbHTML(it) : ''}<span class="date">${it.meta}</span><h3>${it.title}</h3>` +
         (it.sub ? `<p class="org">${it.sub}</p>` : '') + (it.desc ? `<p class="d">${it.desc}</p>` : '') + via +
         chips(it.tags) + `<span class="more">View details →</span></button>`;
     }).join('');
@@ -119,17 +122,51 @@
   }
   renderRail('roles'); renderRail('work');
 
-  $('#toolkit').innerHTML = tools.map(lc).join('');
-  $('#cap-grid').innerHTML = caps.map((c, i) =>
-    `<div class="tile" data-open="skills:${c.id}" style="--i:${i}"><b>${c.title}</b><small>${c.desc}</small>` +
-    ((c.roleIds.length || c.under.length) ? `<div class="chips from"><em>From</em>${pick('roles', c.roleIds).map(lc).join('')}${plain(c.under)}</div>` : '') + `</div>`).join('');
+  /* ---------- skills page: Technical / Hard skills / Soft skills, each item with a level bar ---------- */
+  const LV = ['', 'Learning', 'Basic', 'Working', 'Advanced', 'Expert'];
+  const byLv = (a) => a.map((x, i) => [x, i]).sort((p, q) => (q[0].lv || 0) - (p[0].lv || 0) || p[1] - q[1]).map((p) => p[0]);
+  const skRow = (x) => `<button class="sk" data-open="skills:${x.id}"><span class="sk-top"><b>${x.title}</b><em>${LV[x.lv]}</em></span><span class="lvbar" role="img" aria-label="${LV[x.lv]}">${[1, 2, 3, 4, 5].map((n) => `<i${n <= x.lv ? ' class="f"' : ''}></i>`).join('')}</span></button>`;
+  const kPanel = (i, title, sub, k, bg, fg, rows, extra = '') =>
+    `<section class="kp fly" style="--i:${i};--k:${k}"><div><span class="kpill" style="background:${bg};color:${fg}">${title}</span><p class="ks">${sub}</p></div>${rows.map(skRow).join('')}${extra}</section>`;
+  const techAll = tools.filter((t) => t.lv), also = tools.filter((t) => !t.lv);
+  $('#cap-grid').innerHTML =
+    kPanel(1, 'Technical', 'Tools I build and analyse with', '#b79be0', '#5d3a99', '#fff', byLv(techAll),
+      also.length ? `<div class="kalso"><em>Also use</em><div class="chips">${also.map(lc).join('')}</div></div>` : '') +
+    kPanel(2, 'Hard skills', 'What I deliver', '#f7c948', '#f7c948', '#1f1a2b', byLv(caps.filter((c) => c.g === 'hard'))) +
+    kPanel(3, 'Soft skills', 'How I work with people', '#ee7c34', '#ee7c34', '#fff', byLv(caps.filter((c) => c.g === 'soft')));
+
+  /* ---------- education (+ English test rings once scores are filled in) ---------- */
+  const eng = (D.english || []).filter((e) => e.score !== null && e.score !== undefined && e.score !== '');
+  const ENG = [['#5d3a99', '#ece2fb'], ['#ee7c34', '#ffe6d4']], CIRC = 201.06;
+  const ring = (e, i) => {
+    const [c, t] = ENG[i % 2], d = Math.max(0, Math.min(1, e.score / e.max)) * CIRC;
+    return `<div class="ring"><svg viewBox="0 0 84 84" role="img" aria-label="${e.t}: ${e.score} out of ${e.max}"><circle cx="42" cy="42" r="38" fill="${t}"/><circle cx="42" cy="42" r="32" fill="none" stroke="#fff" stroke-width="10"/><circle cx="42" cy="42" r="32" fill="none" stroke="${c}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${d.toFixed(1)} ${CIRC}" transform="rotate(-90 42 42)"/><circle cx="42" cy="42" r="26" fill="#fff"/><text x="42" y="43" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-size="${String(e.score).length > 3 ? 19 : 22}" font-weight="700" fill="#1f1a2b">${e.score}</text><text x="42" y="56" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" font-weight="600" fill="#6d6578">OF ${e.max}</text></svg><span class="rname" style="background:${t}">${e.t}</span>${e.date ? `<span class="rdate">${e.date}</span>` : ''}</div>`;
+  };
   $('#edu').innerHTML = D.education.map((e, i) =>
-    `<div class="blk edu fly" style="--i:${i + 1}">${e.img ? `<div class="edu-img"><img src="images/${e.img}" alt="${e.s}" loading="lazy" onerror="this.parentNode.remove()"></div>` : ''}<span class="dt">${e.d}</span><h3>${e.t}</h3><div class="s">${e.s}</div><p>${e.n}</p></div>`).join('');
-  $('#certs').innerHTML = D.certs.map((c, i) =>
-    `<div class="tile cert${c.img ? ' has-img' : ''}" ${c.img ? `data-cert="${c.img}" title="Click to enlarge"` : ''} style="--i:${i}">` +
-    (c.img ? `<div class="cthumb"><img src="images/${c.img}" alt="Certificate: ${c.t}" loading="lazy" onerror="this.closest('.tile').classList.remove('has-img');this.closest('.tile').removeAttribute('data-cert');this.parentNode.remove()"></div>` : '') +
-    `<div class="ctext"><b>${c.t}</b><small>${[c.by, c.score].filter(Boolean).join(' · ')}</small>` +
-    (c.date ? `<span class="cdate">${c.date}</span>` : '') + `</div></div>`).join('');
+    `<div class="blk edu fly" style="--i:${i + 1}">${e.img ? `<div class="edu-img"><img src="images/${e.img}" alt="${e.s}" loading="lazy" onerror="this.parentNode.remove()"></div>` : ''}<span class="dt">${e.d}</span><h3>${e.t}</h3><div class="s">${e.s}</div><p>${e.n}</p></div>`).join('') +
+    (eng.length ? `<div class="blk eng fly" style="--i:${D.education.length + 1}"><span class="engtag">English proficiency</span><div class="rings">${eng.map(ring).join('<i class="rsep"></i>')}</div></div>` : '');
+
+  /* ---------- certificates, grouped by theme ---------- */
+  const mono = (c) => `<span class="cm"><i>${(c.by || c.t)[0]}</i>${c.img ? `<img src="images/${c.img}" alt="Certificate: ${c.t}" loading="lazy" onerror="this.remove()">` : ''}</span>`;
+  const zoom = (c) => c.img ? ` data-cert="${c.img}" title="Click to enlarge"` : '';
+  const crow = (c) => `<div class="cr${c.img ? ' z' : ''}"${zoom(c)}>${mono(c)}<div class="ct"><b>${c.t}</b><small>${[c.by, c.date].filter(Boolean).join(' · ')}</small></div>${c.score ? `<span class="sc">${c.score}</span>` : ''}</div>`;
+  const cgroup = (name, list) => {
+    const nums = list.map((c) => parseFloat(c.score)).filter((n) => !isNaN(n));
+    const range = nums.length ? `${Math.min(...nums).toFixed(1)}–${Math.max(...nums).toFixed(1)}%` : '';
+    const span = list.length > 1 ? `${list[list.length - 1].date} – ${list[0].date}` : list[0].date;
+    return `<div class="cgrp"><div class="cr">${mono(list[0])}<div class="ct"><b>${name}</b><small>${list.length} courses · ${span}</small></div>${range ? `<span class="sc">${range}</span>` : ''}</div>` +
+      `<div class="cchips">${list.map((c) => `<button class="cchip"${zoom(c)}>${c.sh || c.t}</button>`).join('')}</div></div>`;
+  };
+  const cpanel = (g, title, k, bg, fg) => {
+    const list = D.certs.filter((c) => c.g === g);
+    if (!list.length) return '';
+    const names = [...new Set(list.filter((c) => c.group).map((c) => c.group))];
+    const body = names.map((n) => cgroup(n, list.filter((c) => c.group === n))).join('') + list.filter((c) => !c.group).map(crow).join('');
+    return `<section class="cpanel fly" style="--i:4;--k:${k}"><div class="cph"><span style="background:${bg};color:${fg}">${title}</span><small>${list.length} certificate${list.length > 1 ? 's' : ''}</small></div>${body}</section>`;
+  };
+  $('#certs').innerHTML =
+    `<div class="ccol">${cpanel('pm', 'Project management', '#b79be0', '#5d3a99', '#fff')}${cpanel('career', 'Career programs', '#f7c948', '#f7c948', '#1f1a2b')}</div>` +
+    `<div class="ccol">${cpanel('vol', 'Volunteering & leadership', '#ee7c34', '#ee7c34', '#fff')}</div>`;
   $('#s-mail').href = 'mailto:' + D.email;
   $('#s-in').href = D.linkedin;
   if (!D.resume) $('#resume-btn').remove();
@@ -195,9 +232,11 @@
   const textHTML = (it) =>
     `<span class="date">${it.meta}</span><h2>${it.title}</h2>` +
     (it.sub ? `<p class="org">${it.sub}</p>` : '') +
+    (it.where ? `<p class="pdesc">${it.where}</p>` : '') +
+    (it.venues && it.venues.length ? `<div class="venues">${it.venues.map((v) => `<div><i></i><p><b>${v.n}</b><span>${v.r}</span></p>${v.d ? `<em>${v.d}</em>` : ''}</div>`).join('')}</div>` : '') +
     (it.desc ? `<p class="pdesc">${it.desc}</p>` : '') +
     (it.link ? `<div class="btns plink">${it.link}</div>` : '') +
-    (it.list && it.list.length ? `<h4>${it.listLabel}</h4><ul>${it.list.map((a) => `<li>${a}</li>`).join('')}</ul>` : '') +
+    (it.list && it.list.length ? `${it.listLabel ? `<h4>${it.listLabel}</h4>` : ''}<ul${it.listLabel ? '' : ' class="nolabel"'}>${it.list.map((a) => `<li>${a}</li>`).join('')}</ul>` : '') +
     (it.chips.length ? `<h4>${it.chipsLabel}</h4>${chips(it.chips)}` : '') +
     (it.sites && it.sites.length ? `<h4>Websites:</h4><ul class="sites">${it.sites.map((s) => `<li><a href="${s.url}" target="_blank" rel="noopener">${s.label} ↗</a><br><small>${s.url}</small></li>`).join('')}</ul>` : '') +
     groups(it).map((g) => `<h4>${g.label}</h4><div class="chips">${g.items.map(lc).join('')}${plain(g.p)}</div>`).join('');
