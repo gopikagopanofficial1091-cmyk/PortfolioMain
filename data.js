@@ -70,7 +70,7 @@ window.SITE_DATA = {
       tags: ["Tutor", "Support Volunteer", "Documentation"],
       points: ["Developed materials for support tutoring as part of the MAD initiative in India across shelter homes and students between the age of 5 and 18."],
       skills: ["Tutoring", "Documentation and Slide Making", "Class Planning and material preps"] },
-    { id: "role-hospitality", warm: true, company: "Hospitality", color: "#f6a56b", dates: "Part-time · 3 venues", short: "Hospitality", title: "Kobe Wagyu Yakiniku · Subway · 21 Expresso", org: "Kobe Wagyu Yakiniku · Subway · 21 Expresso",
+    { id: "role-hospitality", warm: true, company: "Hospitality", color: "#f6a56b", dates: "Feb 2025 - Now · Part-time", short: "Hospitality", title: "Kobe Wagyu Yakiniku · Subway · 21 Expresso", org: "Kobe Wagyu Yakiniku · Subway · 21 Expresso",
       tags: ["Part-time", "Teamwork", "Working under pressure"],
       pointsLabel: "",   // "" = bullets with no heading above them
       points: ["Busy services taught me to stay steady and decide what comes first.",
