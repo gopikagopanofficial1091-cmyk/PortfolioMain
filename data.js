@@ -26,19 +26,19 @@ window.SITE_DATA = {
   imageMax: 12, // most images the site will look for per item
 
   roles: [
-    { id: "role-export-connect", company: "Export Connect", color: "#ee7c34", dates: "Aug 2026 – Nov 2026", short: "Export Connect", title: "Project Intern", org: "Export Connect · Agri-food export consultancy",
+    { id: "role-export-connect", company: "Export Connect", color: "#ee7c34", dates: "Aug 2026 – Nov 2026", short: "Export Connect", title: "Project Intern", org: "Agri-food export consultancy",
       tags: ["Market analysis", "Tools Building", "Scorecards and Presentations"],
       points: ["Modelling: Built a weighted export-potential scorecard ranking 192 crop–market combinations (16 crops, 15 markets).",
                "Stakeholders: Turned it into a Looker Studio dashboard and briefing slides for executives and 5 stakeholder reps.",
                "Research: Synthesised ~5 grower/exporter interviews and 5–10 case studies; prioritised with MoSCoW."],
       skills: ["Market analysis", "Scoring models", "Looker Studio", "Stakeholder briefing", "Prioritisation (MoSCoW)"] },
-    { id: "role-180dc", company: "180 Degrees Consulting", color: "#f7c948", dates: "Jun 2025 – September 2026", short: "180DC", title: "Vice President", org: "180 Degrees Consulting, UTS",
+    { id: "role-180dc", company: "180 Degrees Consulting", color: "#f7c948", dates: "Jun 2025 – September 2026", short: "180DC", title: "Vice President", org: "UTS Chapter of 180 Degrees Consulting",
       tags: ["Process design", "KPIs", "Leadership"],
       points: ["Process: Redesigned workflows for a 20+ member club, cutting analyst ramp-up time.",
                "Performance: Built a KPI-aligned competency framework for data-driven talent decisions.",
                "Strategy: Set priorities and benchmarks with senior leadership; tracked delivery against operational metrics."],
       skills: ["Process design", "KPIs", "Stakeholder management", "People analytics"] },
-    { id: "role-wizoona", company: "Wizoona", color: "#b79be0", dates: "May 2024 – Mar 2025", short: "Wizoona", title: "President & Co-Founder", org: "Wizoona · Community startup",
+    { id: "role-wizoona", company: "Wizoona", color: "#b79be0", dates: "May 2024 – Mar 2025", short: "Wizoona", title: "President & Co-Founder", org: "Community startup",
       tags: ["Founding", "Partnerships", "Scaling"],
       points: ["Founding: Scaled a non-profit to 60+ members across two streams in one month.",
                "Partnerships: Secured two university partnerships in Year 1; ran weekly speakers and a newsletter.",
