@@ -62,11 +62,11 @@ window.SITE_DATA = {
       skills: ["Event leadership", "Documentation", "Volunteer management"],
       sites: [{ label: "TEDxGECRIT website", url: "https://tedxgecrit.vercel.app/" },
               { label: "TEDxGECRIT on TED.com", url: "https://www.ted.com/tedx/events/54285" }] },
-    { id: "role-revertech", company: "Revertech IT Solutions", color: "#b79be0", dates: "Sep – Dec 2021", short: "Revertech", title: "Marketing Intern", org: "Revertech IT Solutions Pvt. Ltd",
+    { id: "role-revertech", company: "Revertech IT Solutions", color: "#b79be0", dates: "Sep – Dec 2021", short: "Revertech", title: "Marketing Intern", org: "",
       tags: ["Campaigns", "Digital marketing"],
       points: ["Contributed to planning and execution of 5+ digital marketing campaigns within a 20-member team, driving enrolment of 20+ students into the company's flagship program."],
       skills: ["Digital campaigns", "Teamwork", "Content"] },
-    { id: "role-mad", company: "Make a Difference", color: "#f7b483", dates: "June 2021 – July 2022", short: "MAD", title: "Academic Tutor", org: "Make a Difference",
+    { id: "role-mad", company: "Make a Difference", color: "#f7b483", dates: "June 2021 – July 2022", short: "MAD", title: "Academic Tutor", org: "",
       tags: ["Tutor", "Support Volunteer", "Documentation"],
       points: ["Developed materials for support tutoring as part of the MAD initiative in India across shelter homes and students between the age of 5 and 18."],
       skills: ["Tutoring", "Documentation and Slide Making", "Class Planning and material preps"] },
@@ -188,8 +188,8 @@ window.SITE_DATA = {
   /* ENGLISH TESTS: fill in score (and date) to show the English card on the Education page.
      max = the test maximum (PTE 90, IELTS 9). While score is null the card stays hidden. */
   english: [
-    { t: "PTE Academic",  score: null, max: 90, date: "" },   // e.g. score: 79, date: "Mar 2026"
-    { t: "IELTS Academic", score: null, max: 9,  date: "" }    // e.g. score: 7.5, date: "Aug 2025"
+    { t: "PTE Academic",  score: 89, max: 90, date: "Dec 2026" },   // e.g. score: 79, date: "Mar 2026"
+    { t: "IELTS Academic", score: 8, max: 9,  date: "Dec 2024" }    // e.g. score: 7.5, date: "Aug 2025"
   ],
   /* CERTIFICATES
      g = which theme panel: "pm" (project management), "career" or "vol" (volunteering & leadership).
