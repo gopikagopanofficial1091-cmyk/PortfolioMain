@@ -28,7 +28,7 @@ window.SITE_DATA = {
   roles: [
     { id: "role-export-connect", company: "Export Connect", color: "#ee7c34", dates: "Aug 2026 – Nov 2026", short: "Export Connect", title: "Project Intern", org: "Agri-food export consultancy",
       tags: ["Market analysis", "Tools Building", "Scorecards and Presentations"],
-      points: ["Modelling: Built a weighted export-potential scorecard ranking 192 crop–market combinations (16 crops, 15 markets).",
+      points: ["Modelling: Built a weighted export-potential scorecard ranking crop–market combinations (16 crops, 15 markets).",
                "Stakeholders: Turned it into a Looker Studio dashboard and briefing slides for executives and 5 stakeholder reps.",
                "Research: Synthesised ~5 grower/exporter interviews and 5–10 case studies; prioritised with MoSCoW."],
       skills: ["Market analysis", "Scoring models", "Looker Studio", "Stakeholder briefing", "Prioritisation (MoSCoW)"] },
@@ -164,7 +164,7 @@ window.SITE_DATA = {
       { items: [["Web builders (Framer, Webflow, WordPress)", "Framer, Webflow, WordPress"]], proof: "Debatify, VoiceBox, Quibate, Career Crafter" }
     ],
     hard: [
-      { items: ["Market research & analysis"], proof: "Ranked 192 crop–market combinations with a weighted scorecard" },
+      { items: ["Market research & analysis"], proof: "Ranked multiple priority crop–market combinations with a weighted scorecard" },
       { items: ["Structured problem-solving"], proof: "Turned ambiguous briefs into shipped MVPs at Foruppo" },
       { items: ["Process design"], proof: "Redesigned workflows for a 20+ member club, cutting analyst ramp-up time" },
       { items: ["Data-driven decisions"], proof: "Built a KPI-aligned competency framework at 180DC" },
