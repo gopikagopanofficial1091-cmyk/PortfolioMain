@@ -118,9 +118,23 @@
         (it.sub ? `<p class="org">${it.sub}</p>` : '') + (it.desc ? `<p class="d">${it.desc}</p>` : '') + via +
         chips(it.tags) + `<span class="more">View details →</span></button>`;
     }).join('');
-    if (sec === 'work') wireThumbs(S);
+    if (sec === 'work') { wireThumbs(S); spreadWork(); }
+  }
+  /* Projects: spread cards evenly over the rows, each row centred.
+     Most per row: 5 on desktop (6 only when there are exactly 11 or 12), 4 on tablets, 2 on phones. */
+  function spreadWork() {
+    const track = SEC.work.track, cards = $$('.card', track), n = cards.length;
+    const max = innerWidth <= 860 ? 2 : innerWidth < 1100 ? 4 : (n === 11 || n === 12) ? 6 : 5;
+    const rows = Math.ceil(n / max), base = Math.floor(n / rows), extra = n % rows;
+    $$('.br', track).forEach((b) => b.remove());
+    track.style.setProperty('--n', Math.ceil(n / rows));
+    for (let r = 0, i = 0; r < rows - 1; r++) {
+      i += base + (r < extra ? 1 : 0);
+      cards[i].insertAdjacentHTML('beforebegin', '<i class="br"></i>');
+    }
   }
   renderRail('roles'); renderRail('work');
+  addEventListener('resize', spreadWork);
 
   /* ---------- skills page: Technical / Hard skills / Soft skills, each item with a level bar ---------- */
   const LV = ['', 'Learning', 'Basic', 'Working', 'Advanced', 'Expert'];
@@ -131,9 +145,12 @@
   const techAll = tools.filter((t) => t.lv), also = tools.filter((t) => !t.lv);
   $('#cap-grid').innerHTML =
     kPanel(1, 'Technical', 'Tools I build and analyse with', '#b79be0', '#5d3a99', '#fff', byLv(techAll),
-      also.length ? `<div class="kalso"><em>Also use</em><div class="chips">${also.map(lc).join('')}</div></div>` : '') +
+      '') +
     kPanel(2, 'Hard skills', 'What I deliver', '#f7c948', '#f7c948', '#1f1a2b', byLv(caps.filter((c) => c.g === 'hard'))) +
-    kPanel(3, 'Soft skills', 'How I work with people', '#ee7c34', '#ee7c34', '#fff', byLv(caps.filter((c) => c.g === 'soft')));
+    '<div class="kcol">' +
+    kPanel(3, 'Soft skills', 'How I work with people', '#ee7c34', '#ee7c34', '#fff', byLv(caps.filter((c) => c.g === 'soft'))) +
+    (also.length ? `<section class="kp kalso fly" style="--i:4;--k:#b79be0"><em>Also use</em><div class="chips">${also.map(lc).join('')}</div></section>` : '') +
+    '</div>';
 
   /* ---------- education (+ English test rings once scores are filled in) ---------- */
   const eng = (D.english || []).filter((e) => e.score !== null && e.score !== undefined && e.score !== '');
@@ -442,15 +459,6 @@
     if (!p || !GATE[p.dataset.protect]) return;
     e.preventDefault();
     showRequest(p.dataset.protect);
-  });
-
-  /* ---------- filter (Projects & tools) ---------- */
-  $('#filters').addEventListener('click', (e) => {
-    const b = e.target.closest('button'); if (!b) return;
-    $$('#filters button').forEach((x) => x.classList.toggle('on', x === b));
-    const f = b.dataset.f;
-    SEC.work.shown = f === 'all' ? SEC.work.all : SEC.work.all.filter((x) => x.kind === f);
-    renderRail('work');
   });
 
   /* ---------- sections, nav, roaming shapes ---------- */
