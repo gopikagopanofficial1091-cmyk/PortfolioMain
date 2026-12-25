@@ -163,7 +163,9 @@ window.SITE_DATA = {
     { t: "Agile delivery", g: "hard", lv: 5, d: "Sprints, MoSCoW, charters, OKRs and WBS; Google PM certified.", roles: ["role-foruppo", "role-export-connect"], work: ["proj-debate", "proj-career-crafter", "proj-quibate", "proj-voicebox", "proj-plant-pals"], under: ["Google PM Certificate"] },
     { t: "Change & risk", g: "hard", lv: 4, d: "Leadership transitions, team scaling and run-sheet discipline.", roles: ["role-wizoona", "role-tedx"], work: [] },
     { t: "Leadership & team building", g: "soft", lv: 5, d: "Founding, leading and growing teams, from 20 members to 70+.", roles: ["role-180dc", "role-wizoona", "role-foruppo", "role-tedx"], work: ["tool-evaluation"] },
-    { t: "Communication & documentation", g: "soft", lv: 5, d: "Briefings, run sheets, slides and notes others can act on.", roles: ["role-export-connect", "role-tedx", "role-notetaking", "role-mad", "role-revertech", "role-hospitality"], work: [] }
+    { t: "Communication & documentation", g: "soft", lv: 5, d: "Briefings, run sheets, slides and notes others can act on.", roles: ["role-export-connect", "role-tedx", "role-notetaking", "role-mad", "role-revertech", "role-hospitality"], work: [] },
+    { t: "Market research & analysis", g: "hard", lv: 5, d: "Scoring models, interviews and case studies turned into ranked priorities.", roles: ["role-export-connect", "role-revertech"], work: ["tool-export-dashboard"] },
+    { t: "Prioritising under pressure", g: "soft", lv: 4, d: "Staying steady in busy services and deciding what comes first.", roles: ["role-hospitality", "role-tedx"], work: [] }
   ],
   toolkit: [
     { t: "Python", lv: 5, under: ["MBAn, UTS", "Independent projects"] },
