@@ -150,33 +150,58 @@ window.SITE_DATA = {
       roles: ["role-tedx"], under: [] } */
   ],
 
-  /* SKILLS PAGE: g = "hard" or "soft" (which panel it sits in), lv = level from 1 to 5 (Learning, Basic, Working, Advanced, Expert).
-     !! The levels below are PLACEHOLDERS. Set your own honestly: they are the first thing an interviewer may ask about. !!
-     Toolkit items without an lv are listed under "Also use" with no bar. */
+  /* TOOLKIT PAGE: what each card shows, top to bottom.
+     items = titles from "capabilities" or "toolkit" below (must match exactly; each one opens its pop-up).
+             Use ["Exact title", "Shorter label"] to show a different name.
+     proof = one short line saying where you have done it. Keep it true: it is what an interviewer will ask about. */
+  skillsPage: {
+    tech: [
+      { items: [["Excel (Advanced / Pivot Tables)", "Excel (advanced, pivot tables)"]], proof: "Used at Export Connect and 180DC" },
+      { items: ["Python", "SQL"], proof: "Master of Business Analytics and project work" },
+      { items: ["Looker Studio"], proof: "Export Markets Dashboard, Export Connect" },
+      { items: ["Tableau", "Power BI"], proof: "UTS projects" },
+      { items: ["AI tools & agents", "Botpress"], proof: "Momentus Mo and Debatify chatbots, Post Studio" },
+      { items: [["Web builders (Framer, Webflow, WordPress)", "Framer, Webflow, WordPress"]], proof: "Debatify, VoiceBox, Quibate, Career Crafter" }
+    ],
+    hard: [
+      { items: ["Market research & analysis"], proof: "Ranked 192 crop–market combinations with a weighted scorecard" },
+      { items: ["Structured problem-solving"], proof: "Turned ambiguous briefs into shipped MVPs at Foruppo" },
+      { items: ["Process design"], proof: "Redesigned workflows for a 20+ member club, cutting analyst ramp-up time" },
+      { items: ["Data-driven decisions"], proof: "Built a KPI-aligned competency framework at 180DC" },
+      { items: ["Agile delivery"], proof: "Two-week sprints; Google Project Management courses" }
+    ],
+    soft: [
+      { items: ["Stakeholder engagement"], proof: "Briefing slides for executives and 5 stakeholder reps at Export Connect" },
+      { items: ["Leadership & team building"], proof: "Led 70 volunteers for TEDxGECRIT; grew Wizoona to 60+ members" },
+      { items: ["Communication & documentation"], proof: "Run sheets and reports for TEDx; course notes for 3 UTS students" }
+    ],
+    also: ["Microsoft Office Suite", "Google Suite", "Canva", "GitHub & Vercel"]
+  },
+
   /* LINKS: roles = ids from "roles" above, work = ids from "work" above,
      under = plain-text labels for sources that are not a role (a degree, a certificate...). */
   capabilities: [
-    { t: "Structured problem-solving", g: "hard", lv: 5, d: "Ambiguous briefs turned into scoped, testable deliverables.", roles: ["role-export-connect", "role-180dc", "role-foruppo"], work: ["proj-momentus-mo"] },
-    { t: "Data-driven decisions", g: "hard", lv: 5, d: "Evidence-led recommendations built on analytics tooling.", roles: ["role-export-connect", "role-180dc"], work: ["tool-export-dashboard", "tool-evaluation"] },
-    { t: "Process design", g: "hard", lv: 4, d: "Workflows and onboarding that scale and survive hand-overs.", roles: ["role-180dc", "role-wizoona", "role-foruppo"], work: ["tool-evaluation"] },
-    { t: "Stakeholder engagement", g: "soft", lv: 5, d: "Senior leadership, universities and cross-functional teams.", roles: ["role-export-connect", "role-180dc", "role-wizoona", "role-foruppo", "role-tedx"], work: ["tool-export-dashboard", "proj-debate"] },
-    { t: "Agile delivery", g: "hard", lv: 5, d: "Sprints, MoSCoW, charters, OKRs and WBS; Google PM certified.", roles: ["role-foruppo", "role-export-connect"], work: ["proj-debate", "proj-career-crafter", "proj-quibate", "proj-voicebox", "proj-plant-pals"], under: ["Google PM Certificate"] },
-    { t: "Change & risk", g: "hard", lv: 4, d: "Leadership transitions, team scaling and run-sheet discipline.", roles: ["role-wizoona", "role-tedx"], work: [] },
-    { t: "Leadership & team building", g: "soft", lv: 5, d: "Founding, leading and growing teams, from 20 members to 70+.", roles: ["role-180dc", "role-wizoona", "role-foruppo", "role-tedx"], work: ["tool-evaluation"] },
-    { t: "Communication & documentation", g: "soft", lv: 5, d: "Briefings, run sheets, slides and notes others can act on.", roles: ["role-export-connect", "role-tedx", "role-notetaking", "role-mad", "role-revertech", "role-hospitality"], work: [] },
-    { t: "Market research & analysis", g: "hard", lv: 5, d: "Scoring models, interviews and case studies turned into ranked priorities.", roles: ["role-export-connect", "role-revertech"], work: ["tool-export-dashboard"] },
-    { t: "Prioritising under pressure", g: "soft", lv: 4, d: "Staying steady in busy services and deciding what comes first.", roles: ["role-hospitality", "role-tedx"], work: [] }
+    { t: "Structured problem-solving", g: "hard", d: "Ambiguous briefs turned into scoped, testable deliverables.", roles: ["role-export-connect", "role-180dc", "role-foruppo"], work: ["proj-momentus-mo"] },
+    { t: "Data-driven decisions", g: "hard", d: "Evidence-led recommendations built on analytics tooling.", roles: ["role-export-connect", "role-180dc"], work: ["tool-export-dashboard", "tool-evaluation"] },
+    { t: "Process design", g: "hard", d: "Workflows and onboarding that scale and survive hand-overs.", roles: ["role-180dc", "role-wizoona", "role-foruppo"], work: ["tool-evaluation"] },
+    { t: "Stakeholder engagement", g: "soft", d: "Senior leadership, universities and cross-functional teams.", roles: ["role-export-connect", "role-180dc", "role-wizoona", "role-foruppo", "role-tedx"], work: ["tool-export-dashboard", "proj-debate"] },
+    { t: "Agile delivery", g: "hard", d: "Sprints, MoSCoW, charters, OKRs and WBS; Google PM certified.", roles: ["role-foruppo", "role-export-connect"], work: ["proj-debate", "proj-career-crafter", "proj-quibate", "proj-voicebox", "proj-plant-pals"], under: ["Google PM Certificate"] },
+    { t: "Change & risk", g: "hard", d: "Leadership transitions, team scaling and run-sheet discipline.", roles: ["role-wizoona", "role-tedx"], work: [] },
+    { t: "Leadership & team building", g: "soft", d: "Founding, leading and growing teams, from 20 members to 70+.", roles: ["role-180dc", "role-wizoona", "role-foruppo", "role-tedx"], work: ["tool-evaluation"] },
+    { t: "Communication & documentation", g: "soft", d: "Briefings, run sheets, slides and notes others can act on.", roles: ["role-export-connect", "role-tedx", "role-notetaking", "role-mad", "role-revertech", "role-hospitality"], work: [] },
+    { t: "Market research & analysis", g: "hard", d: "Scoring models, interviews and case studies turned into ranked priorities.", roles: ["role-export-connect", "role-revertech"], work: ["tool-export-dashboard"] },
+    { t: "Prioritising under pressure", g: "soft", d: "Staying steady in busy services and deciding what comes first.", roles: ["role-hospitality", "role-tedx"], work: [] }
   ],
   toolkit: [
-    { t: "Python", lv: 5, under: ["MBAn, UTS", "Independent projects"] },
-    { t: "SQL", lv: 4, under: ["MBAn, UTS projects"] },
-    { t: "Power BI", lv: 3, under: ["MBAn, UTS projects"] },
-    { t: "Tableau", lv: 4, under: ["MBAn, UTS projects"] },
+    { t: "Python", under: ["MBAn, UTS", "Independent projects"] },
+    { t: "SQL", under: ["MBAn, UTS projects"] },
+    { t: "Power BI", under: ["MBAn, UTS projects"] },
+    { t: "Tableau", under: ["MBAn, UTS projects"] },
     { t: "Looker Studio", roles: ["role-export-connect"], work: ["tool-export-dashboard"], under: ["MBAn, UTS projects"] },
-    { t: "Excel (Advanced / Pivot Tables)", lv: 5, roles: ["role-export-connect", "role-180dc"], under: ["MBAn, UTS"] },
+    { t: "Excel (Advanced / Pivot Tables)", roles: ["role-export-connect", "role-180dc"], under: ["MBAn, UTS"] },
     { t: "Google Suite", roles: ["role-export-connect", "role-foruppo"], work: ["proj-plant-pals"], under: ["Google PM Certificate"] },
     { t: "Microsoft Office Suite", roles: ["role-180dc", "role-export-connect"] },
-    { t: "AI tools & agents", lv: 4, roles: ["role-export-connect", "role-foruppo"], work: ["tool-linkedin", "proj-momentus-mo", "proj-debate"], under: ["Self-initiated"] },
+    { t: "AI tools & agents", roles: ["role-export-connect", "role-foruppo"], work: ["tool-linkedin", "proj-momentus-mo", "proj-debate"], under: ["Self-initiated"] },
     { t: "Botpress", roles: ["role-foruppo"], work: ["proj-momentus-mo", "proj-debate"], under: ["Self-initiated"] },
     { t: "Web builders (Framer, Webflow, WordPress)", roles: ["role-foruppo"], work: ["proj-debate", "proj-career-crafter", "proj-quibate", "proj-voicebox"] },
     { t: "GitHub & Vercel", under: ["Independent projects"] },
