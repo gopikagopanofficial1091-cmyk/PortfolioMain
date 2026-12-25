@@ -569,7 +569,6 @@
   $('#tot').textContent = String(N).padStart(2, '0');
 
   $('#nav').innerHTML = panels.map((p, i) => `<button data-go="${i}"><span class="nl">${p.dataset.title}</span><span class="ns">${p.dataset.short || p.dataset.title}</span></button>`).join('');
-  $('#dots').innerHTML = panels.map((p, i) => `<i data-go="${i}" title="${p.dataset.title}"></i>`).join('');
 
   // x,y (vw/vh) + rotation for shapes a..e on each section
   const PS = [
@@ -597,7 +596,6 @@
     });
     cur = n; needQuiet = true;
     $$('#nav button').forEach((b, i) => b.classList.toggle('on', i === n));
-    $$('#dots i').forEach((b, i) => b.classList.toggle('on', i === n));
     $('#cur').textContent = String(n + 1).padStart(2, '0');
     panels[n].scrollTop = 0;
     cancelAnimationFrame(wRaf); wRaf = 0; // stop any eased wheel-scroll from the previous page
@@ -610,8 +608,6 @@
     const t = e.target.closest('[data-go]');
     if (t) { e.preventDefault(); go(+t.dataset.go); }
   });
-  $('#prev').onclick = () => go(cur - 1);
-  $('#next').onclick = () => go(cur + 1);
 
   /* ---------- input: wheel, keys, touch ---------- */
   /* Scrolling never depends on what is under the cursor: the current page is always the thing that scrolls. */
