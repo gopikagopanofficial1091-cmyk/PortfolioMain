@@ -13,7 +13,7 @@ async function counter(add) {
   const url = `https://api.github.com/repos/${repo}/contents/views.json`;
   const headers = { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'User-Agent': 'portfolio-views', 'Content-Type': 'application/json' };
   for (let i = 0; i < 4; i++) {
-    let sha, data = { count: 0, show: false, round: 1 };
+    let sha, data = { count: 0, show: true, round: 1 };
     const g = await fetch(`${url}?ref=${encodeURIComponent(branch)}`, { headers });
     if (g.status === 200) { const j = await g.json(); sha = j.sha; data = JSON.parse(Buffer.from(j.content, 'base64').toString('utf8')); }
     else if (g.status !== 404) throw new Error('github get ' + g.status);
