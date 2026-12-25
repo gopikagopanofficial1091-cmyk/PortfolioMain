@@ -46,11 +46,11 @@
   }));
   const caps = D.capabilities.map((c, n) => ({
     sec: 'skills', id: slug(c.t), color: WCOL[n % 3], meta: 'Capability', title: c.t, desc: c.d, chips: [], tags: [], imgs: [],
-    roleIds: c.roles || [], workIds: c.work || [], under: c.under || [], isCap: true, g: c.g, lv: c.lv
+    roleIds: c.roles || [], workIds: c.work || [], under: c.under || [], isCap: true
   }));
   const tools = D.toolkit.map((c, n) => ({
     sec: 'skills', id: slug(c.t), color: WCOL[n % 3], meta: 'Tool / skill', title: c.t, chips: [], tags: [], imgs: [],
-    roleIds: c.roles || [], workIds: c.work || [], under: c.under || [], lv: c.lv
+    roleIds: c.roles || [], workIds: c.work || [], under: c.under || []
   }));
   const skills = caps.concat(tools);
   const SEC = {
@@ -136,19 +136,21 @@
   renderRail('roles'); renderRail('work');
   addEventListener('resize', spreadWork);
 
-  /* ---------- skills page: Technical / Hard skills / Soft skills, each item with a level bar ---------- */
-  const LV = ['', 'Learning', 'Basic', 'Working', 'Advanced', 'Expert'];
-  const byLv = (a) => a.map((x, i) => [x, i]).sort((p, q) => (q[0].lv || 0) - (p[0].lv || 0) || p[1] - q[1]).map((p) => p[0]);
-  const skRow = (x) => `<button class="sk" data-open="skills:${x.id}"><span class="sk-top"><b>${x.title}</b><em>${LV[x.lv]}</em></span><span class="lvbar" role="img" aria-label="${LV[x.lv]}">${[1, 2, 3, 4, 5].map((n) => `<i${n <= x.lv ? ' class="f"' : ''}></i>`).join('')}</span></button>`;
-  const kPanel = (i, title, sub, k, bg, fg, rows, extra = '') =>
-    `<section class="kp fly" style="--i:${i};--k:${k}"><div><span class="kpill" style="background:${bg};color:${fg}">${title}</span><p class="ks">${sub}</p></div>${rows.map(skRow).join('')}${extra}</section>`;
-  const techAll = tools.filter((t) => t.lv), also = tools.filter((t) => !t.lv);
+  /* ---------- toolkit page: Technical / Hard skills / Soft skills, each with a line of proof (set in data.js) ---------- */
+  const skFind = (t) => skills.find((x) => x.title === t);
+  const skName = (n) => {
+    const [title, label] = [].concat(n), x = skFind(title);
+    return x ? `<button class="sk-n" data-open="skills:${x.id}">${label || title}</button>` : '';
+  };
+  const skRow = (r) => `<div class="sk"><h3>${r.items.map(skName).join('<i aria-hidden="true">·</i>')}</h3><p>${r.proof}</p></div>`;
+  const kPanel = (i, title, sub, k, bg, fg, rows) =>
+    `<section class="kp fly" style="--i:${i};--k:${k}"><div><span class="kpill" style="background:${bg};color:${fg}">${title}</span><p class="ks">${sub}</p></div>${rows.map(skRow).join('')}</section>`;
+  const SP = D.skillsPage, also = SP.also.map(skFind).filter(Boolean);
   $('#cap-grid').innerHTML =
-    kPanel(1, 'Technical', 'Tools I build and analyse with', '#b79be0', '#5d3a99', '#fff', byLv(techAll),
-      '') +
-    kPanel(2, 'Hard skills', 'What I deliver', '#f7c948', '#f7c948', '#1f1a2b', byLv(caps.filter((c) => c.g === 'hard'))) +
+    kPanel(1, 'Technical', 'Tools I build and analyse with', '#b79be0', '#5d3a99', '#fff', SP.tech) +
+    kPanel(2, 'Hard skills', 'What I deliver', '#f7c948', '#f7c948', '#1f1a2b', SP.hard) +
     '<div class="kcol">' +
-    kPanel(3, 'Soft skills', 'How I work with people', '#ee7c34', '#ee7c34', '#fff', byLv(caps.filter((c) => c.g === 'soft'))) +
+    kPanel(3, 'Soft skills', 'How I work with people', '#ee7c34', '#ee7c34', '#fff', SP.soft) +
     (also.length ? `<section class="kp kalso fly" style="--i:4;--k:#b79be0"><em>Also use</em><div class="chips">${also.map(lc).join('')}</div></section>` : '') +
     '</div>';
 
