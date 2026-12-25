@@ -184,6 +184,49 @@
   $('#certs').innerHTML =
     `<div class="ccol">${cpanel('pm', 'Project management', '#b79be0', '#5d3a99', '#fff')}${cpanel('career', 'Career programs', '#f7c948', '#f7c948', '#1f1a2b')}</div>` +
     `<div class="ccol">${cpanel('vol', 'Volunteering & leadership', '#ee7c34', '#ee7c34', '#fff')}</div>`;
+  /* ---------- credentials: short overview + Education / Certifications filters ---------- */
+  const oEdu = D.education.map((e) =>
+    `<div class="ov ov-u">${e.img ? `<img src="images/${e.img}" alt="${e.s}" onerror="this.remove()">` : ''}<div><span class="ov-dt">${e.d}</span><h3>${e.t}</h3><p class="ov-s">${e.s}</p><p class="ov-g">${e.n.split(' · ')[0]}</p></div></div>`).join('');
+  const [oPm, oCareer, oVol] = [['pm', 'Project management', '#b79be0', '#5d3a99', '#fff'], ['career', 'Career programs', '#f7c948', '#f7c948', '#1f1a2b'], ['vol', 'Volunteering & leadership', '#ee7c34', '#ee7c34', '#fff']].map(([g, title, k, bg, fg]) => {
+    const list = D.certs.filter((c) => c.g === g);
+    if (!list.length) return '';
+    const seen = new Set();
+    const rows = list.map((c) => {
+      if (!c.group) return `<li><button${zoom(c)}>${c.t}</button></li>`;
+      if (seen.has(c.group)) return '';
+      seen.add(c.group);
+      return `<li><button data-cred="certs">${c.group} <small>${list.filter((x) => x.group === c.group).length} courses</small></button></li>`;
+    }).join('');
+    return `<div class="ov ov-c" style="--k:${k}"><span class="kpill" style="background:${bg};color:${fg}">${title}</span><ul>${rows}</ul></div>`;
+  });
+  // two columns under the two universities: (project management + career) beside volunteering
+  $('#cred-all').innerHTML = `<div class="ov-row">${oEdu}</div><div class="ov-row ov-certs"><div class="ov-col">${oPm}${oCareer}</div><div class="ov-col">${oVol}</div></div>`;
+  // put this heading on the same line as the Projects heading (moving up only if the overview needs the room)
+  function alignCred() {
+    const p = $('#credentials'), ref = $('#work .head');
+    p.style.removeProperty('--cred-top');
+    if (innerWidth <= 860) return;
+    const css = getComputedStyle(p), base = parseFloat(css.paddingTop);
+    const room = p.clientHeight - $('.wide', p).offsetHeight - parseFloat(css.paddingBottom);
+    const work = $('#work');
+    const refTop = ref.getBoundingClientRect().top - work.getBoundingClientRect().top + work.scrollTop;
+    const top = Math.max(base - 8, Math.min(refTop, room));
+    p.style.setProperty('--cred-top', top + 'px');
+  }
+  let credTop = '';
+  addEventListener('resize', () => { showCred('all'); });
+  function showCred(v) {
+    $$('#cred-filters button').forEach((b) => { b.classList.toggle('on', b.dataset.c === v); b.setAttribute('aria-pressed', b.dataset.c === v); });
+    $$('#credentials .cred-view').forEach((d) => (d.hidden = d.dataset.view !== v));
+    $('#credentials').scrollTop = 0;
+    // measured on the overview only, so the heading does not jump between filters
+    if (v === 'all') { alignCred(); credTop = $('#credentials').style.getPropertyValue('--cred-top'); }
+    else if (credTop) $('#credentials').style.setProperty('--cred-top', credTop);
+  }
+  $('#credentials').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-c], [data-cred]');
+    if (b) showCred(b.dataset.c || b.dataset.cred);
+  });
   $('#s-mail').href = 'mailto:' + D.email;
   $('#s-in').href = D.linkedin;
   if (!D.resume) $('#resume-btn').remove();
@@ -502,6 +545,7 @@
     panels[n].scrollTop = 0;
     cancelAnimationFrame(wRaf); wRaf = 0; // stop any eased wheel-scroll from the previous page
     place(n);
+    if (panels[n].id === 'credentials') showCred('all'); // always open on the overview
     history.replaceState(null, '', '#' + panels[n].id);
   }
 
