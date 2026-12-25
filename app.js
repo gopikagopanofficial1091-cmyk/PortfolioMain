@@ -230,6 +230,61 @@
     if (b) showCred(b.dataset.c || b.dataset.cred);
   });
   $('#s-mail').href = 'mailto:' + D.email;
+  /* email button: a small menu to copy the address or start a new draft */
+  (() => {
+    const btn = $('#s-mail');
+    const ic = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+    const COPY = ic('<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>');
+    const DONE = ic('<path d="M20 6 9 17l-5-5"/>');
+    const PEN = ic('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>');
+    const menu = document.createElement('div');
+    menu.id = 'mail-menu'; menu.hidden = true;
+    menu.innerHTML = `<button type="button" class="mm-copy">${COPY}<span><b aria-live="polite">Copy email address</b><small>${D.email}</small></span></button>` +
+      `<a class="mm-write" href="mailto:${D.email}">${PEN}<span><b>Write an email</b><small>Opens a new draft to me</small></span></a>`;
+    document.body.appendChild(menu);
+    const copyBtn = $('.mm-copy', menu);
+    let timer;
+    btn.setAttribute('aria-expanded', 'false');
+    const setCopy = (icon, label) => { $('svg', copyBtn).outerHTML = icon; $('b', copyBtn).textContent = label; };
+    const close = () => {
+      if (menu.hidden) return;
+      clearTimeout(timer); menu.hidden = true; btn.classList.remove('menu-open'); btn.setAttribute('aria-expanded', 'false');
+    };
+    const open = () => {
+      clearTimeout(timer); setCopy(COPY, 'Copy email address'); copyBtn.classList.remove('done');
+      menu.hidden = false; btn.classList.add('menu-open'); btn.setAttribute('aria-expanded', 'true');
+      // centred under the button, kept inside the screen on phones
+      const r = btn.getBoundingClientRect(), w = menu.offsetWidth, mid = r.left + r.width / 2;
+      const left = Math.max(8, Math.min(mid - w / 2, innerWidth - w - 8));
+      menu.style.left = left + 'px'; menu.style.top = r.bottom + 12 + 'px';
+      menu.style.setProperty('--arrow', mid - left + 'px');
+    };
+    // older browsers, or when the clipboard is blocked
+    const oldCopy = () => {
+      const t = document.createElement('textarea');
+      t.value = D.email; t.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(t); t.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      t.remove();
+      return ok;
+    };
+    btn.addEventListener('click', (e) => { e.preventDefault(); menu.hidden ? open() : close(); });
+    copyBtn.addEventListener('click', async () => {
+      let ok = true;
+      try { await navigator.clipboard.writeText(D.email); } catch (e) { ok = oldCopy(); }
+      setCopy(ok ? DONE : COPY, ok ? 'Copied!' : 'Couldn’t copy, select it below');
+      copyBtn.classList.toggle('done', ok);
+      clearTimeout(timer);
+      if (ok) timer = setTimeout(close, 1400);
+    });
+    $('.mm-write', menu).addEventListener('click', () => setTimeout(close, 0));
+    // close on an outside click, Esc, or as soon as the page moves
+    document.addEventListener('click', (e) => { if (!menu.contains(e.target) && !btn.contains(e.target)) close(); }, true);
+    addEventListener('keydown', (e) => { if (['Escape', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown'].includes(e.key)) close(); });
+    ['resize', 'wheel', 'touchmove', 'hashchange'].forEach((ev) => addEventListener(ev, close, { passive: true }));
+    document.addEventListener('scroll', close, true);
+  })();
   $('#s-in').href = D.linkedin;
   if (!D.resume) $('#resume-btn').remove();
   if (D.hero && D.hero.now) $('#now').innerHTML = `<small>${D.hero.now[0]}</small><b>${D.hero.now[1]}</b><span>${D.hero.now[2]}</span>`;
