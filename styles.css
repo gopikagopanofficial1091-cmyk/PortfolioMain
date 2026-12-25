@@ -646,3 +646,36 @@ h1{font-family:var(--serif);font-weight:900;font-size:clamp(3.4rem,10vw,8.6rem);
   #edu:has(.eng) .blk.edu:has(.edu-img) .edu-img{aspect-ratio:16/6}
 }
 @media(max-width:860px){ #roles-track>.card.warm:last-child{flex-basis:100%} }
+
+/* Projects: evenly spread rows (--n = cards in the widest row, set by app.js) */
+#work-track>.card{flex:0 0 calc((100% - (var(--n,5) - 1) * var(--gap)) / var(--n,5))}
+#work-track>.br{flex:0 0 100%;height:0;margin-top:calc(-1 * var(--gap))}
+
+/* Toolkit: "Also use" sits in its own box under Soft skills */
+.kcol{display:flex;flex-direction:column;gap:22px;min-width:0}
+.kp.kalso{flex:1;gap:8px;border-top:1.5px solid var(--ink);padding-top:14px}
+.kalso em{margin-bottom:0}
+@media(min-width:1100px){ #cap-grid{align-items:stretch} }
+@media(max-width:1099px){ .kcol{gap:14px} }
+
+/* Toolkit: tighter spacing on shorter laptop screens so it fits without scrolling */
+@media(min-width:1100px) and (max-height:860px){
+  #capabilities.panel{padding-top:76px;padding-bottom:64px}
+  #capabilities .head{margin-bottom:6px}
+  #capabilities .head h2{font-size:2rem}
+  #capabilities .head p,#capabilities .head .no{display:none}
+  #capabilities .klegend{margin-top:2px}
+  #cap-grid{gap:18px;padding:8px 12px}
+  #cap-grid .kcol{gap:12px}
+  #cap-grid .kp{padding:12px 16px;gap:7px}
+  #cap-grid .kp .ks{margin-top:3px}
+  #cap-grid .kalso{gap:6px}
+  #cap-grid .kalso .chips{gap:5px}
+  #cap-grid .kalso .chips .lnk{padding:3px 9px}
+}
+
+/* Projects on phones: slightly tighter so more fits on one screen */
+@media(max-width:860px){
+  #work-track{--gap:8px;padding-bottom:0}
+  #work-track>.card{padding-top:6px;padding-bottom:6px}
+}
