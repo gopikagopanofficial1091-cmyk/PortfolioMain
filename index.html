@@ -95,10 +95,14 @@
   <!-- 05 CREDENTIALS -->
   <section class="panel" id="credentials" data-title="Credentials" data-short="Credentials">
     <div class="wide">
-      <header class="head fly" style="--i:0"><span class="no"></span><h2>Education <em>&amp; credentials</em></h2></header>
-      <div class="g3" id="edu"></div>
-      <h3 class="subh fly" style="--i:3">Certifications</h3>
-      <div class="cgrid" id="certs"></div>
+      <header class="head fly" style="--i:0"><span class="no"></span><h2>Education <em>&amp; credentials</em></h2>
+        <div class="filters" id="cred-filters">
+          <button class="on" data-c="all" aria-pressed="true">All</button><button data-c="edu" aria-pressed="false">Education</button><button data-c="certs" aria-pressed="false">Certifications</button>
+        </div>
+      </header>
+      <div class="cred-view fly" style="--i:1" data-view="all" id="cred-all"></div>
+      <div class="cred-view" data-view="edu" hidden><div class="g3" id="edu"></div></div>
+      <div class="cred-view" data-view="certs" hidden><div class="cgrid" id="certs"></div></div>
     </div>
   </section>
 </main>
