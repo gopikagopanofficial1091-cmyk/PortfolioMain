@@ -157,19 +157,19 @@ window.SITE_DATA = {
      under = plain-text labels for sources that are not a role (a degree, a certificate...). */
   capabilities: [
     { t: "Structured problem-solving", g: "hard", lv: 5, d: "Ambiguous briefs turned into scoped, testable deliverables.", roles: ["role-export-connect", "role-180dc", "role-foruppo"], work: ["proj-momentus-mo"] },
-    { t: "Data-driven decisions", g: "hard", lv: 4, d: "Evidence-led recommendations built on analytics tooling.", roles: ["role-export-connect", "role-180dc"], work: ["tool-export-dashboard", "tool-evaluation"] },
+    { t: "Data-driven decisions", g: "hard", lv: 5, d: "Evidence-led recommendations built on analytics tooling.", roles: ["role-export-connect", "role-180dc"], work: ["tool-export-dashboard", "tool-evaluation"] },
     { t: "Process design", g: "hard", lv: 4, d: "Workflows and onboarding that scale and survive hand-overs.", roles: ["role-180dc", "role-wizoona", "role-foruppo"], work: ["tool-evaluation"] },
     { t: "Stakeholder engagement", g: "soft", lv: 5, d: "Senior leadership, universities and cross-functional teams.", roles: ["role-export-connect", "role-180dc", "role-wizoona", "role-foruppo", "role-tedx"], work: ["tool-export-dashboard", "proj-debate"] },
-    { t: "Agile delivery", g: "hard", lv: 4, d: "Sprints, MoSCoW, charters, OKRs and WBS; Google PM certified.", roles: ["role-foruppo", "role-export-connect"], work: ["proj-debate", "proj-career-crafter", "proj-quibate", "proj-voicebox", "proj-plant-pals"], under: ["Google PM Certificate"] },
-    { t: "Change & risk", g: "hard", lv: 3, d: "Leadership transitions, team scaling and run-sheet discipline.", roles: ["role-wizoona", "role-tedx"], work: [] },
+    { t: "Agile delivery", g: "hard", lv: 5, d: "Sprints, MoSCoW, charters, OKRs and WBS; Google PM certified.", roles: ["role-foruppo", "role-export-connect"], work: ["proj-debate", "proj-career-crafter", "proj-quibate", "proj-voicebox", "proj-plant-pals"], under: ["Google PM Certificate"] },
+    { t: "Change & risk", g: "hard", lv: 4, d: "Leadership transitions, team scaling and run-sheet discipline.", roles: ["role-wizoona", "role-tedx"], work: [] },
     { t: "Leadership & team building", g: "soft", lv: 5, d: "Founding, leading and growing teams, from 20 members to 70+.", roles: ["role-180dc", "role-wizoona", "role-foruppo", "role-tedx"], work: ["tool-evaluation"] },
-    { t: "Communication & documentation", g: "soft", lv: 4, d: "Briefings, run sheets, slides and notes others can act on.", roles: ["role-export-connect", "role-tedx", "role-notetaking", "role-mad", "role-revertech", "role-hospitality"], work: [] }
+    { t: "Communication & documentation", g: "soft", lv: 5, d: "Briefings, run sheets, slides and notes others can act on.", roles: ["role-export-connect", "role-tedx", "role-notetaking", "role-mad", "role-revertech", "role-hospitality"], work: [] }
   ],
   toolkit: [
-    { t: "Python", lv: 3, under: ["MBAn, UTS", "Independent projects"] },
+    { t: "Python", lv: 5, under: ["MBAn, UTS", "Independent projects"] },
     { t: "SQL", lv: 4, under: ["MBAn, UTS projects"] },
-    { t: "Power BI", lv: 4, under: ["MBAn, UTS projects"] },
-    { t: "Tableau", lv: 3, under: ["MBAn, UTS projects"] },
+    { t: "Power BI", lv: 3, under: ["MBAn, UTS projects"] },
+    { t: "Tableau", lv: 4, under: ["MBAn, UTS projects"] },
     { t: "Looker Studio", roles: ["role-export-connect"], work: ["tool-export-dashboard"], under: ["MBAn, UTS projects"] },
     { t: "Excel (Advanced / Pivot Tables)", lv: 5, roles: ["role-export-connect", "role-180dc"], under: ["MBAn, UTS"] },
     { t: "Google Suite", roles: ["role-export-connect", "role-foruppo"], work: ["proj-plant-pals"], under: ["Google PM Certificate"] },
