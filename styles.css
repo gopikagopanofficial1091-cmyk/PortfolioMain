@@ -730,3 +730,7 @@ h1{font-family:var(--serif);font-weight:900;font-size:clamp(3.4rem,10vw,8.6rem);
   .ov-col{gap:8px}
   .ov-col .kpill{align-self:center}
 }
+
+/* Visitor counter, bottom-left of the Home page */
+#views{position:absolute;left:clamp(10px,5vw,72px);bottom:25px;font-size:.72rem;line-height:1.4;color:var(--muted);background:#fff;border:1px solid #d6d3dc;border-radius:99px;padding:4px 12px;white-space:nowrap}
+@media(max-width:860px){#views{left:10px;font-size:.62rem;padding:3px 8px}}
