@@ -143,14 +143,14 @@
     return x ? `<button class="sk-n" data-open="skills:${x.id}">${label || title}</button>` : '';
   };
   const skRow = (r) => `<div class="sk"><h3>${r.items.map(skName).join('<i aria-hidden="true">·</i>')}</h3><p>${r.proof}</p></div>`;
-  const kPanel = (i, title, sub, k, bg, fg, rows) =>
-    `<section class="kp fly" style="--i:${i};--k:${k}"><div><span class="kpill" style="background:${bg};color:${fg}">${title}</span><p class="ks">${sub}</p></div>${rows.map(skRow).join('')}</section>`;
+  const kPanel = (i, title, k, bg, fg, rows) =>
+    `<section class="kp fly" style="--i:${i};--k:${k}"><div><span class="kpill" style="background:${bg};color:${fg}">${title}</span></div>${rows.map(skRow).join('')}</section>`;
   const SP = D.skillsPage, also = SP.also.map(skFind).filter(Boolean);
   $('#cap-grid').innerHTML =
-    kPanel(1, 'Technical', 'Tools I build and analyse with', '#b79be0', '#5d3a99', '#fff', SP.tech) +
-    kPanel(2, 'Hard skills', 'What I deliver', '#f7c948', '#f7c948', '#1f1a2b', SP.hard) +
+    kPanel(1, 'Technical', '#b79be0', '#5d3a99', '#fff', SP.tech) +
+    kPanel(2, 'Hard skills', '#f7c948', '#f7c948', '#1f1a2b', SP.hard) +
     '<div class="kcol">' +
-    kPanel(3, 'Soft skills', 'How I work with people', '#ee7c34', '#ee7c34', '#fff', SP.soft) +
+    kPanel(3, 'Soft skills', '#ee7c34', '#ee7c34', '#fff', SP.soft) +
     (also.length ? `<section class="kp kalso fly" style="--i:4;--k:#b79be0"><em>Also use</em><div class="chips">${also.map(lc).join('')}</div></section>` : '') +
     '</div>';
 
